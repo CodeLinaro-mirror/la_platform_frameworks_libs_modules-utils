@@ -14,13 +14,20 @@
 // limitations under the License.
 //
 
-// For use by modules.
 java_library {
     name: "modules-utils-build",
-    srcs: [
-        "src/**/*.java",
-    ],
+    srcs: ["src/**/*.java"],
     sdk_version: "module_current",
     min_sdk_version: "29",
+    visibility: ["//visibility:public"],
+    apex_available: ["//apex_available:anyapex"],
+}
+
+cc_library_static {
+    name: "libmodules-utils-build",
+    min_sdk_version: "29",
+    export_include_dirs: ["include"],
+    static_libs: ["libbase"],
+    visibility: ["//visibility:public"],
     apex_available: ["//apex_available:anyapex"],
 }
