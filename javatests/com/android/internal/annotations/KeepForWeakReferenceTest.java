@@ -16,9 +16,10 @@
 
 package com.android.internal.annotations;
 
-import androidx.test.filters.SmallTest;
+import static com.google.common.truth.Truth.assertThat;
+import static org.junit.Assert.assertThrows;
 
-import junit.framework.TestCase;
+import androidx.test.filters.SmallTest;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -30,8 +31,7 @@ import java.util.List;
 
 @RunWith(JUnit4.class)
 @SmallTest
-@Keep
-public class KeepForWeakReferenceTest extends TestCase {
+public class KeepForWeakReferenceTest {
     @Test
     public void testAnnotatedMemberKept() throws Exception {
         // Note: This code is simply to exercise the class behavior to ensure
@@ -44,7 +44,12 @@ public class KeepForWeakReferenceTest extends TestCase {
         // call itself (with the string constant) as an implicit Keep signal.
         String[] keptFields = {"mKeptField"};
         for (String field : keptFields) {
-            assertTrue(instance.getClass().getDeclaredField(field) != null);
+            assertThat(instance.getClass().getDeclaredField(field)).isNotNull();
+        }
+        String[] strippedFields = {"mStrippedField"};
+        for (String field : strippedFields) {
+            assertThrows(
+                    NoSuchFieldException.class, () -> instance.getClass().getDeclaredField(field));
         }
     }
 }
