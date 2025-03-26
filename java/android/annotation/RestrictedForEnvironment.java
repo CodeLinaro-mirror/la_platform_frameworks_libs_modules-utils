@@ -46,26 +46,32 @@ import java.lang.annotation.Target;
 public @interface RestrictedForEnvironment {
 
     /** List of environments where the entity is restricted. */
-    Environment[] environments();
+    @Environment String[] environments();
 
     /**
      * SDK version since when the restriction started.
      *
+     * <p>
      * Possible values are defined in {@link android.os.Build.VERSION_CODES}.
+     * </p>
      */
     int from();
 
-    enum Environment {
-        /**
-         * See {@link android.app.sdksandbox.SdkSandboxManager}
-         */
-        SDK_SANDBOX {
-            @Override
-            public String toString() {
-                return "SDK Runtime";
-            }
-        }
-    }
+    /**
+     * See {@link android.app.sdksandbox.SdkSandboxManager}
+     */
+    String ENVIRONMENT_SDK_RUNTIME = "SDK Runtime";
+
+    /**
+     * All possible environments supported by this annotation.
+     *
+     * @hide
+     */
+    @StringDef(prefix = "ENVIRONMENT_", value = {
+            ENVIRONMENT_SDK_RUNTIME
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    @interface Environment {}
 
     /**
      * Container for {@link RestrictedForEnvironment} that allows it to be applied repeatedly to

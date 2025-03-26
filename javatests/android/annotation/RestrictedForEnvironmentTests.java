@@ -16,9 +16,9 @@
 
 package android.annotation;
 
-import static com.google.common.truth.Truth.assertThat;
+import static android.annotation.RestrictedForEnvironment.ENVIRONMENT_SDK_RUNTIME;
 
-import android.annotation.RestrictedForEnvironment.Environment;
+import static com.google.common.truth.Truth.assertThat;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -51,21 +51,10 @@ public class RestrictedForEnvironmentTests {
         RestrictedForEnvironment annotation = clz.getClass().getAnnotation(
                 RestrictedForEnvironment.class);
 
-        Environment[] e = annotation.environments();
-        assertThat(e).asList().containsExactly(Environment.SDK_SANDBOX);
+        String[] e = annotation.environments();
+        assertThat(e).asList().containsExactly(ENVIRONMENT_SDK_RUNTIME);
         int from = annotation.from();
         assertThat(from).isEqualTo(33);
-    }
-
-    @Test
-    public void testAnnotationParameters_environmentToString() throws Exception {
-        ClassWithAnnotation clz = new ClassWithAnnotation();
-        RestrictedForEnvironment annotation = clz.getClass().getAnnotation(
-                RestrictedForEnvironment.class);
-
-        Environment e = annotation.environments()[0];
-        assertThat(e).isEqualTo(Environment.SDK_SANDBOX);
-        assertThat(e.toString()).isEqualTo("SDK Runtime");
     }
 
     @Test
@@ -74,21 +63,21 @@ public class RestrictedForEnvironmentTests {
         RestrictedForEnvironment annotation = clz.getClass().getAnnotation(
                 RestrictedForEnvironment.class);
 
-        Environment[] e = annotation.environments();
-        assertThat(e).asList().containsExactly(Environment.SDK_SANDBOX, Environment.SDK_SANDBOX);
+        String[] e = annotation.environments();
+        assertThat(e).asList().containsExactly(ENVIRONMENT_SDK_RUNTIME, ENVIRONMENT_SDK_RUNTIME);
     }
 
-    @RestrictedForEnvironment(environments=Environment.SDK_SANDBOX, from=33)
+    @RestrictedForEnvironment(environments=ENVIRONMENT_SDK_RUNTIME, from=33)
     private static class ClassWithAnnotation {
     }
 
-    @RestrictedForEnvironment(environments=Environment.SDK_SANDBOX, from=0)
-    @RestrictedForEnvironment(environments=Environment.SDK_SANDBOX, from=0)
+    @RestrictedForEnvironment(environments=ENVIRONMENT_SDK_RUNTIME, from=0)
+    @RestrictedForEnvironment(environments=ENVIRONMENT_SDK_RUNTIME, from=0)
     private static class ClassWithRepeatedAnnotation {
     }
 
     @RestrictedForEnvironment(
-        environments={Environment.SDK_SANDBOX, Environment.SDK_SANDBOX},
+        environments={ENVIRONMENT_SDK_RUNTIME, ENVIRONMENT_SDK_RUNTIME},
         from=0)
     private static class ClassWithMultipleEnvironment {
     }
