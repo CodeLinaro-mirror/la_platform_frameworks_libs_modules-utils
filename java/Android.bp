@@ -21,8 +21,8 @@ filegroup {
     name: "framework-annotations",
     srcs: [
         ":framework-metalava-annotations",
+        ":ravenwood-annotations",
         "com/android/internal/annotations/*.java",
-        "android/ravenwood/annotation/*.java",
     ],
 
     // This list is intentionally restricted, with few exceptions.
@@ -42,6 +42,16 @@ filegroup {
         // documentation (via javadoc tags like @paramDoc and @returnDoc). They are public for
         // this purpose. However, java compilation should generally depend (dynamically) on
         // framework-annotations-lib instead.
+        "//visibility:public",
+    ],
+}
+
+filegroup {
+    name: "ravenwood-annotations",
+    srcs: [
+        "android/ravenwood/annotation/*.java",
+    ],
+    visibility: [
         "//visibility:public",
     ],
 }
@@ -91,6 +101,16 @@ java_library {
         "//visibility:public",
     ],
     patch_module: "java.base",
+}
+
+java_library {
+    name: "ravenwood-annotations-lib",
+    srcs: [":ravenwood-annotations"],
+    sdk_version: "core_current",
+    host_supported: true,
+    visibility: [
+        "//visibility:public",
+    ],
 }
 
 filegroup {
