@@ -46,4 +46,10 @@ public @interface CachedPropertyDefaults {
    * The default number of entries in the {@link android.os.IpcDataCache}.
    */
   int max() default 32;
+
+  /**
+   * The name of the cache of the {@link android.os.IpcDataCache}. By default, the cache name is
+   * <ClassName> + Cache
+   */
+  String name() default "";
 }
