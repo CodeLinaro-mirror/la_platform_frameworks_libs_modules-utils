@@ -69,4 +69,10 @@ public @interface CachedProperty {
    * Specify modifiers for generating cached property. By default it will be static property.
    */
   CacheModifier[] mods() default { CacheModifier.STATIC };
+
+  /**
+   * Specifies whether null values should be cached or not. By default, it is false.
+   * @return true if null values should be cached; false otherwise
+   */
+  boolean cacheNulls() default false;
 }
