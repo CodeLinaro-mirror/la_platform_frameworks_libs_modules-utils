@@ -55,8 +55,8 @@ public class RavenwoodHelper {
     public static String getRavenwoodRuntimePath() {
         throwIfCalledOnDevice();
         return Objects.requireNonNull(
-                System.getProperty(RavenwoodInternal.RAVENWOOD_RUNTIME_PATH_JAVA_SYSPROP,
-                        "Ravenwood runtime path not set. (called outside of Ravenwood?)"));
+                System.getProperty(RavenwoodInternal.RAVENWOOD_RUNTIME_PATH_JAVA_SYSPROP),
+                        "Ravenwood runtime path not set. (called outside of Ravenwood?)");
     }
 
     /**
