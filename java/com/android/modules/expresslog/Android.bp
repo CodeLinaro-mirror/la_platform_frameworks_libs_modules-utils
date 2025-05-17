@@ -26,6 +26,7 @@ java_library {
         ":statslog-expresslog-java-gen",
     ],
     libs: [
+        "androidx.annotation_annotation",
         "framework-statsd.stubs.module_lib",
     ],
     static_libs: [
