@@ -54,4 +54,7 @@ public @interface RavenwoodRemove {
      * Tracking bug number, if any.
      */
     long bug() default 0;
+
+    /** Optional, human-readable comment */
+    String comment() default "";
 }

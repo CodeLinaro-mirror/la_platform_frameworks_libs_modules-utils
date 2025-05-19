@@ -34,4 +34,6 @@ import java.lang.annotation.Target;
 @Target(TYPE)
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeepStaticInitializer {
+    /** Optional, human-readable comment */
+    String comment() default "";
 }
