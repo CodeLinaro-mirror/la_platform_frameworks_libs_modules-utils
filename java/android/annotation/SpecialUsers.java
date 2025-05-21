@@ -76,7 +76,7 @@ public @interface SpecialUsers {
      */
     @Retention(SOURCE)
     @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
-    @CanBeUsers(specialUsersAllowed = {SpecialUser.USER_ALL})
+    @CanBeUsers({SpecialUser.USER_ALL})
     public @interface CanBeALL {
     }
 
@@ -87,8 +87,22 @@ public @interface SpecialUsers {
      */
     @Retention(SOURCE)
     @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
-    @CanBeUsers(specialUsersAllowed = {SpecialUser.USER_CURRENT})
+    @CanBeUsers({SpecialUser.USER_CURRENT})
     public @interface CanBeCURRENT {
+    }
+
+    /**
+     * Indication that a {@link android.os.UserHandle} or {@link UserIdInt} can be
+     * {@link android.os.UserHandle#CURRENT_OR_SELF} and
+     * {@link android.os.UserHandle#USER_CURRENT_OR_SELF}, respectively.
+     *
+     * TODO(b/373455030): Annotate places that accept this. Lack of this annotation doesn't
+     *                    currently mean anything since we haven't added it much.
+     */
+    @Retention(SOURCE)
+    @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
+    @CanBeUsers({SpecialUser.USER_CURRENT_OR_SELF})
+    public @interface CanBeCURRENT_OR_SELF {
     }
 
     /**
@@ -98,7 +112,7 @@ public @interface SpecialUsers {
      */
     @Retention(SOURCE)
     @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
-    @CanBeUsers(specialUsersAllowed = {SpecialUser.USER_NULL})
+    @CanBeUsers({SpecialUser.USER_NULL})
     public @interface CanBeNULL {
     }
 
@@ -108,7 +122,7 @@ public @interface SpecialUsers {
      */
     @Retention(SOURCE)
     @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
-    @CanBeUsers(specialUsersAllowed = {SpecialUser.DISALLOW_EVERY})
+    @CanBeUsers({SpecialUser.DISALLOW_EVERY})
     public @interface CannotBeSpecialUser {
     }
 
@@ -121,6 +135,6 @@ public @interface SpecialUsers {
     @Target({TYPE, TYPE_USE, FIELD, METHOD, PARAMETER, LOCAL_VARIABLE, ANNOTATION_TYPE})
     public @interface CanBeUsers {
         /** Specify which types of {@link SpecialUser}s are allowed. For use in advanced cases.  */
-        SpecialUser[] specialUsersAllowed() default {SpecialUser.UNSPECIFIED};
+        SpecialUser[] value() default {SpecialUser.UNSPECIFIED};
     }
 }
