@@ -24,6 +24,8 @@ import android.os.Build;
 import android.text.TextUtils;
 
 import com.google.errorprone.annotations.CompileTimeConstant;
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -74,9 +76,10 @@ public class Preconditions {
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws IllegalArgumentException if {@code expression} is false
      */
+    @FormatMethod
     public static void checkArgument(
             final boolean expression,
-            final @CompileTimeConstant @NonNull String messageTemplate,
+            final @FormatString @CompileTimeConstant String messageTemplate,
             final Object... messageArgs) {
         if (!expression) {
             throw new IllegalArgumentException(String.format(messageTemplate, messageArgs));
@@ -126,9 +129,10 @@ public class Preconditions {
      * @return the string reference that was validated
      * @throws IllegalArgumentException if {@code string} is empty
      */
+    @FormatMethod
     public static @NonNull <T extends CharSequence> T checkStringNotEmpty(
             final T string,
-            final @NonNull @CompileTimeConstant String messageTemplate,
+            final @FormatString @CompileTimeConstant String messageTemplate,
             final Object... messageArgs) {
         if (TextUtils.isEmpty(string)) {
             throw new IllegalArgumentException(String.format(messageTemplate, messageArgs));
@@ -185,9 +189,10 @@ public class Preconditions {
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws NullPointerException if {@code reference} is null
      */
+    @FormatMethod
     public static @NonNull <T> T checkNotNull(
             final T reference,
-            final @NonNull @CompileTimeConstant String messageTemplate,
+            final @FormatString @CompileTimeConstant String messageTemplate,
             final Object... messageArgs) {
         if (reference == null) {
             throw new NullPointerException(String.format(messageTemplate, messageArgs));
@@ -233,9 +238,10 @@ public class Preconditions {
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws IllegalStateException if {@code expression} is false
      */
+    @FormatMethod
     public static void checkState(
             final boolean expression,
-            final @NonNull @CompileTimeConstant String messageTemplate,
+            final @FormatString @CompileTimeConstant String messageTemplate,
             final Object... messageArgs) {
         if (!expression) {
             throw new IllegalStateException(String.format(messageTemplate, messageArgs));
@@ -279,9 +285,10 @@ public class Preconditions {
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws SecurityException if {@code expression} is false
      */
+    @FormatMethod
     public static void checkCallAuthorization(
             final boolean expression,
-            final @NonNull @CompileTimeConstant String messageTemplate,
+            final @FormatString @CompileTimeConstant String messageTemplate,
             final Object... messageArgs) {
         if (!expression) {
             throw new SecurityException(String.format(messageTemplate, messageArgs));
