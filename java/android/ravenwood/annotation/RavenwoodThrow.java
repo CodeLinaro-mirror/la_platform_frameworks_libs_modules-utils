@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
  * will throw a runtime exception with a message indicating that the method is unsupported
  * on Ravenwood.
  *
- * TODO: Create "whole-class-throw"?
+ * TODO: Make it work class-wide too.
  *
  * @hide
  */
@@ -51,4 +51,7 @@ public @interface RavenwoodThrow {
      * Tracking bug number, if any.
      */
     long bug() default 0;
+
+    /** Optional, human-readable comment */
+    String comment() default "";
 }

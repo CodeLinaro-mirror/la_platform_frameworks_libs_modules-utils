@@ -44,4 +44,7 @@ public @interface RavenwoodClassLoadHook {
      */
     public static String LIBANDROID_LOADING_HOOK
             = "com.android.platform.test.ravenwood.runtimehelper.ClassLoadHook.onClassLoaded";
+
+    /** Optional, human-readable comment */
+    String comment() default "";
 }
