@@ -37,4 +37,6 @@ import java.lang.annotation.Target;
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeepWholeClass {
+    /** Optional, human-readable comment */
+    String comment() default "";
 }

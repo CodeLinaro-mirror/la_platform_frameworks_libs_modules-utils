@@ -36,4 +36,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodRedirectionClass {
     String value();
+
+    /** Optional, human-readable comment */
+    String comment() default "";
 }

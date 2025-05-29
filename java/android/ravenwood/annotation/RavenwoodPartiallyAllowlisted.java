@@ -35,4 +35,6 @@ import java.lang.annotation.Target;
 @Target({TYPE})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodPartiallyAllowlisted {
+    /** Optional, human-readable comment */
+    String comment() default "";
 }
