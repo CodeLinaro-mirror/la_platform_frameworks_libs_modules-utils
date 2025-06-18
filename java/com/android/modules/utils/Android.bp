@@ -84,6 +84,25 @@ java_library {
 }
 
 java_library {
+    name: "modules-xml-utils",
+    defaults: ["modules-utils-defaults"],
+    srcs: [
+        ":xml-utils-shared-srcs",
+    ],
+    libs: [
+        "unsupportedappusage",
+        "ravenwood-annotations-lib",
+        "app-compat-annotations",
+        "framework-annotations-lib",
+        "androidx.annotation_annotation",
+    ],
+    static_libs: [
+        "modules-utils-binary-xml",
+        "modules-utils-fastxmlserializer",
+    ],
+}
+
+java_library {
     name: "modules-utils-bytesmatcher",
     defaults: ["modules-utils-defaults"],
     srcs: ["BytesMatcher.java"],
