@@ -67,6 +67,21 @@ import java.lang.annotation.Target;
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodRedirect {
+    /**
+     * One or more classes that aren't yet supported by Ravenwood, which is why this method throws.
+     */
+    Class<?>[] blockedBy() default {};
+
+    /**
+     * General free-form description of why this method throws.
+     */
+    String reason() default "";
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
+
     /** Optional, human-readable comment */
     String comment() default "";
 }
