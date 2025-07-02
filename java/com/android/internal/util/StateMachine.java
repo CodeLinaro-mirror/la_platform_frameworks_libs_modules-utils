@@ -955,7 +955,7 @@ public class StateMachine {
         /**
          * Complete the construction of the state machine.
          */
-        private final void completeConstruction() {
+        private final void completeConstruction(boolean asynchronously) {
             if (mDbg) mSm.log("completeConstruction: E");
 
             /*
@@ -978,8 +978,13 @@ public class StateMachine {
             mTempStateStack = new StateInfo[maxDepth];
             setupInitialStateStack();
 
-            // Sending SM_INIT_CMD message to invoke enter methods asynchronously
-            sendMessageAtFrontOfQueue(obtainMessage(SM_INIT_CMD, mSmHandlerObj));
+            if (asynchronously) {
+                // Sending SM_INIT_CMD message to invoke enter methods asynchronously
+                sendMessageAtFrontOfQueue(obtainMessage(SM_INIT_CMD, mSmHandlerObj));
+            } else {
+                // Execute SM_INIT_CMD message to invoke enter methods synchronously
+                dispatchMessage(obtainMessage(SM_INIT_CMD, mSmHandlerObj));
+            }
 
             if (mDbg) mSm.log("completeConstruction: X");
         }
@@ -1096,7 +1101,7 @@ public class StateMachine {
          *
          * This is found by searching up the destState's ancestors for a
          * state that is already active i.e. StateInfo.active == true.
-         * The destStae and all of its inactive parents will be on the
+         * The destState and all of its inactive parents will be on the
          * TempStateStack as the list of states to enter.
          *
          * @return StateInfo of the common ancestor for the destState and
@@ -1260,9 +1265,15 @@ public class StateMachine {
         }
 
         /** @see StateMachine#quitNow() */
-        private final void quitNow() {
+        private final void quitNow(boolean asynchronously) {
             if (mDbg) mSm.log("quitNow:");
-            sendMessageAtFrontOfQueue(obtainMessage(SM_QUIT_CMD, mSmHandlerObj));
+            if (asynchronously) {
+                // Sending SM_QUIT_CMD message to invoke exit methods asynchronously
+                sendMessageAtFrontOfQueue(obtainMessage(SM_QUIT_CMD, mSmHandlerObj));
+            } else {
+                // Execute SM_QUIT_CMD message to invoke exit methods synchronously
+                dispatchMessage(obtainMessage(SM_QUIT_CMD, mSmHandlerObj));
+            }
         }
 
         /** Validate that the message was sent by quit or quitNow. */
@@ -1608,7 +1619,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @return  A Message object from the global pool
@@ -1622,7 +1633,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @param what is the assigned to Message.what.
@@ -1638,7 +1649,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @param what is the assigned to Message.what.
@@ -1655,7 +1666,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @param what  is assigned to Message.what
@@ -1673,7 +1684,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @param what  is assigned to Message.what
@@ -1692,7 +1703,7 @@ public class StateMachine {
      *
      * Note: The handler can be null if the state machine has quit,
      * which means target will be null and may cause a AndroidRuntimeException
-     * in MessageQueue#enqueMessage if sent directly or if sent using
+     * in MessageQueue#enqueueMessage if sent directly or if sent using
      * StateMachine#sendMessage the message will just be ignored.
      *
      * @param what  is assigned to Message.what
@@ -1704,6 +1715,49 @@ public class StateMachine {
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
     public final Message obtainMessage(int what, int arg1, int arg2, Object obj) {
         return Message.obtain(mSmHandler, what, arg1, arg2, obj);
+    }
+
+    /** See {@link #dispatchMessage(Message)} and {@link #obtainMessage} */
+    public void dispatchMessage(int what) {
+        dispatchMessage(obtainMessage(what));
+    }
+
+    /** See {@link #dispatchMessage(Message)} and {@link #obtainMessage} */
+    public void dispatchMessage(int what, Object obj) {
+        dispatchMessage(obtainMessage(what, obj));
+    }
+
+    /** See {@link #dispatchMessage(Message)} and {@link #obtainMessage} */
+    public void dispatchMessage(int what, int arg1) {
+        dispatchMessage(obtainMessage(what, arg1));
+    }
+
+    /** See {@link #dispatchMessage(Message)} and {@link #obtainMessage} */
+    public void dispatchMessage(int what, int arg1, int arg2) {
+        dispatchMessage(obtainMessage(what, arg1, arg2));
+    }
+
+    /** See {@link #dispatchMessage(Message)} and {@link #obtainMessage} */
+    public void dispatchMessage(int what, int arg1, int arg2, Object obj) {
+        dispatchMessage(obtainMessage(what, arg1, arg2, obj));
+    }
+
+    /**
+     * Process synchronously a message for this state machine.
+     *
+     * @throws IllegalStateException if the state machine has quit
+     * @throws IllegalThreadStateException if not called from the StateMachine looper
+     */
+    public void dispatchMessage(Message msg) {
+        SmHandler smh = mSmHandler;
+        if (smh == null) {
+            throw new IllegalStateException("State machine has quit");
+        }
+        if (smh.getLooper() != Looper.myLooper()) {
+            throw new IllegalThreadStateException("Must be called on StateMachine looper");
+        }
+
+        smh.dispatchMessage(msg);
     }
 
     /**
@@ -2031,13 +2085,32 @@ public class StateMachine {
 
     /**
      * Quit the state machine immediately all currently queued messages will be discarded.
+     *
+     * @param asynchronously true to quit asynchronously. False for synchronous quit
+     * @throws IllegalThreadStateException if {@code asynchronously} is false and this is called
+     * from another looper than the StateMachine looper. To preserve a race free code
+     */
+    public final void quitNow(boolean asynchronously) {
+        SmHandler smh = mSmHandler;
+        if (smh == null) {
+            if (!asynchronously) {
+                throw new IllegalStateException("State machine has quit");
+            }
+            return;
+        }
+
+        if (!asynchronously && smh.getLooper() != Looper.myLooper()) {
+            throw new IllegalThreadStateException("Must be called on StateMachine looper");
+        }
+
+        smh.quitNow(asynchronously);
+    }
+
+    /**
+     * Quit the state machine immediately all currently queued messages will be discarded.
      */
     public final void quitNow() {
-        // mSmHandler can be null if the state machine is already stopped.
-        SmHandler smh = mSmHandler;
-        if (smh == null) return;
-
-        smh.quitNow();
+        quitNow(true);
     }
 
     /**
@@ -2069,12 +2142,27 @@ public class StateMachine {
      */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
     public void start() {
+        start(true);
+    }
+
+    /**
+     * Start the state machine.
+     *
+     * @param asynchronously true to run init asynchronously. False for synchronous init
+     * @throws IllegalThreadStateException if {@code asynchronously} is false and this is called
+     * from another looper than the StateMachine looper. To preserve a race free code
+     */
+    protected void start(boolean asynchronously) {
         // mSmHandler can be null if the state machine has quit.
         SmHandler smh = mSmHandler;
         if (smh == null) return;
 
+        if (!asynchronously && smh.getLooper() != Looper.myLooper()) {
+            throw new IllegalThreadStateException("Must be called on StateMachine looper");
+        }
+
         // Send the complete construction message
-        smh.completeConstruction();
+        smh.completeConstruction(asynchronously);
     }
 
     /**
