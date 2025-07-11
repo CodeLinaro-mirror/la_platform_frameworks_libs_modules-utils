@@ -29,9 +29,6 @@ import java.lang.annotation.Target;
  *
  * The method must be {@code public static} with a single argument that takes {@link Class}.
  *
- * Typically, this is used with {@link #LIBANDROID_LOADING_HOOK}, which will load the necessary
- * native libraries.
- *
  * @hide
  */
 @Target({TYPE})
@@ -40,10 +37,10 @@ public @interface RavenwoodClassLoadHook {
     String value();
 
     /**
-     * Class load hook that loads <code>libandroid_runtime</code>.
+     * Class load hook that initializes the global environment of Ravenwood.
      */
-    public static String LIBANDROID_LOADING_HOOK
-            = "com.android.platform.test.ravenwood.runtimehelper.ClassLoadHook.onClassLoaded";
+    public static String GLOBAL_INITIALIZATION_HOOK
+            = "android.platform.test.ravenwood.RavenwoodClassLoadHooks.globalInitOnce";
 
     /** Optional, human-readable comment */
     String comment() default "";
