@@ -32,8 +32,8 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * Simple static methods to be called at the start of your own methods to verify
- * correct arguments and state.
+ * Simple static methods to be called at the start of your own methods to verify correct arguments
+ * and state.
  */
 public class Preconditions {
 
@@ -54,14 +54,13 @@ public class Preconditions {
      * Ensures that an expression checking an argument is true.
      *
      * @param expression the expression to check
-     * @param errorMessage the exception message to use if the check fails; will
-     *     be converted to a string using {@link String#valueOf(Object)}
+     * @param errorMessage the exception message to use if the check fails; will be converted to a
+     *     string using {@link String#valueOf(Object)}
      * @throws IllegalArgumentException if {@code expression} is false
      */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
     public static void checkArgument(
-            boolean expression,
-            final @CompileTimeConstant Object errorMessage) {
+            boolean expression, final @CompileTimeConstant Object errorMessage) {
         if (!expression) {
             throw new IllegalArgumentException(String.valueOf(errorMessage));
         }
@@ -71,8 +70,8 @@ public class Preconditions {
      * Ensures that an expression checking an argument is true.
      *
      * @param expression the expression to check
-     * @param messageTemplate a printf-style message template to use if the check fails; will
-     *     be converted to a string using {@link String#format(String, Object...)}
+     * @param messageTemplate a printf-style message template to use if the check fails; will be
+     *     converted to a string using {@link String#format(String, Object...)}
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws IllegalArgumentException if {@code expression} is false
      */
@@ -87,8 +86,7 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that an string reference passed as a parameter to the calling
-     * method is not empty.
+     * Ensures that an string reference passed as a parameter to the calling method is not empty.
      *
      * @param string an string reference
      * @return the string reference that was validated
@@ -102,17 +100,16 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that an string reference passed as a parameter to the calling
-     * method is not empty.
+     * Ensures that an string reference passed as a parameter to the calling method is not empty.
      *
      * @param string an string reference
-     * @param errorMessage the exception message to use if the check fails; will
-     *     be converted to a string using {@link String#valueOf(Object)}
+     * @param errorMessage the exception message to use if the check fails; will be converted to a
+     *     string using {@link String#valueOf(Object)}
      * @return the string reference that was validated
      * @throws IllegalArgumentException if {@code string} is empty
      */
-    public static @NonNull <T extends CharSequence> T checkStringNotEmpty(final T string,
-            final @CompileTimeConstant Object errorMessage) {
+    public static @NonNull <T extends CharSequence> T checkStringNotEmpty(
+            final T string, final @CompileTimeConstant Object errorMessage) {
         if (TextUtils.isEmpty(string)) {
             throw new IllegalArgumentException(String.valueOf(errorMessage));
         }
@@ -141,8 +138,7 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that an object reference passed as a parameter to the calling
-     * method is not null.
+     * Ensures that an object reference passed as a parameter to the calling method is not null.
      *
      * @param reference an object reference
      * @return the non-null reference that was validated
@@ -159,12 +155,11 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that an object reference passed as a parameter to the calling
-     * method is not null.
+     * Ensures that an object reference passed as a parameter to the calling method is not null.
      *
      * @param reference an object reference
-     * @param errorMessage the exception message to use if the check fails; will
-     *     be converted to a string using {@link String#valueOf(Object)}
+     * @param errorMessage the exception message to use if the check fails; will be converted to a
+     *     string using {@link String#valueOf(Object)}
      * @return the non-null reference that was validated
      * @throws NullPointerException if {@code reference} is null
      * @deprecated - use {@link java.util.Objects#requireNonNull} instead.
@@ -172,8 +167,7 @@ public class Preconditions {
     @Deprecated
     @UnsupportedAppUsage
     public static @NonNull <T> T checkNotNull(
-            final T reference,
-            final @CompileTimeConstant Object errorMessage) {
+            final T reference, final @CompileTimeConstant Object errorMessage) {
         if (reference == null) {
             throw new NullPointerException(String.valueOf(errorMessage));
         }
@@ -181,11 +175,10 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that an object reference passed as a parameter to the calling
-     * method is not null.
+     * Ensures that an object reference passed as a parameter to the calling method is not null.
      *
-     * @param messageTemplate a printf-style message template to use if the check fails; will
-     *     be converted to a string using {@link String#format(String, Object...)}
+     * @param messageTemplate a printf-style message template to use if the check fails; will be
+     *     converted to a string using {@link String#format(String, Object...)}
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws NullPointerException if {@code reference} is null
      */
@@ -201,8 +194,8 @@ public class Preconditions {
     }
 
     /**
-     * Ensures the truth of an expression involving the state of the calling
-     * instance, but not involving any parameters to the calling method.
+     * Ensures the truth of an expression involving the state of the calling instance, but not
+     * involving any parameters to the calling method.
      *
      * @param expression a boolean expression
      * @throws IllegalStateException if {@code expression} is false
@@ -213,12 +206,12 @@ public class Preconditions {
     }
 
     /**
-     * Ensures the truth of an expression involving the state of the calling
-     * instance, but not involving any parameters to the calling method.
+     * Ensures the truth of an expression involving the state of the calling instance, but not
+     * involving any parameters to the calling method.
      *
      * @param expression a boolean expression
-     * @param errorMessage the exception message to use if the check fails; will
-     *     be converted to a string using {@link String#valueOf(Object)}
+     * @param errorMessage the exception message to use if the check fails; will be converted to a
+     *     string using {@link String#valueOf(Object)}
      * @throws IllegalStateException if {@code expression} is false
      */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
@@ -229,12 +222,12 @@ public class Preconditions {
     }
 
     /**
-     * Ensures the truth of an expression involving the state of the calling
-     * instance, but not involving any parameters to the calling method.
+     * Ensures the truth of an expression involving the state of the calling instance, but not
+     * involving any parameters to the calling method.
      *
      * @param expression a boolean expression
-     * @param messageTemplate a printf-style message template to use if the check fails; will
-     *     be converted to a string using {@link String#format(String, Object...)}
+     * @param messageTemplate a printf-style message template to use if the check fails; will be
+     *     converted to a string using {@link String#format(String, Object...)}
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws IllegalStateException if {@code expression} is false
      */
@@ -280,8 +273,8 @@ public class Preconditions {
      * call the calling method.
      *
      * @param expression a boolean expression
-     * @param messageTemplate a printf-style message template to use if the check fails; will
-     *     be converted to a string using {@link String#format(String, Object...)}
+     * @param messageTemplate a printf-style message template to use if the check fails; will be
+     *     converted to a string using {@link String#format(String, Object...)}
      * @param messageArgs arguments for {@code messageTemplate}
      * @throws SecurityException if {@code expression} is false
      */
@@ -296,8 +289,8 @@ public class Preconditions {
     }
 
     /**
-     * Ensures the truth of an expression involving whether the calling user is authorized to
-     * call the calling method.
+     * Ensures the truth of an expression involving whether the calling user is authorized to call
+     * the calling method.
      *
      * @param expression a boolean expression
      * @throws SecurityException if {@code expression} is false
@@ -309,16 +302,18 @@ public class Preconditions {
     }
 
     /**
-     * Check the requested flags, throwing if any requested flags are outside
-     * the allowed set.
+     * Check the requested flags, throwing if any requested flags are outside the allowed set.
      *
      * @return the validated requested flags.
      */
     public static int checkFlagsArgument(final int requestedFlags, final int allowedFlags) {
         if ((requestedFlags & allowedFlags) != requestedFlags) {
-            throw new IllegalArgumentException("Requested flags 0x"
-                    + Integer.toHexString(requestedFlags) + ", but only 0x"
-                    + Integer.toHexString(allowedFlags) + " are allowed");
+            throw new IllegalArgumentException(
+                    "Requested flags 0x"
+                            + Integer.toHexString(requestedFlags)
+                            + ", but only 0x"
+                            + Integer.toHexString(allowedFlags)
+                            + " are allowed");
         }
 
         return requestedFlags;
@@ -332,8 +327,8 @@ public class Preconditions {
      * @return the validated numeric value
      * @throws IllegalArgumentException if {@code value} was negative
      */
-    public static @IntRange(from = 0) int checkArgumentNonnegative(final int value,
-            final String errorMessage) {
+    public static @IntRange(from = 0) int checkArgumentNonnegative(
+            final int value, final String errorMessage) {
         if (value < 0) {
             throw new IllegalArgumentException(errorMessage);
         }
@@ -345,7 +340,6 @@ public class Preconditions {
      * Ensures that that the argument numeric value is non-negative (greater than or equal to 0).
      *
      * @param value a numeric int value
-     *
      * @return the validated numeric value
      * @throws IllegalArgumentException if {@code value} was negative
      */
@@ -406,6 +400,7 @@ public class Preconditions {
 
     /**
      * Ensures that the argument floating point value is non-negative (greater than or equal to 0).
+     *
      * @param value a floating point value
      * @param errorMessage the exteption message to use if the check fails
      * @return the validated numeric value
@@ -421,6 +416,7 @@ public class Preconditions {
 
     /**
      * Ensures that the argument floating point value is positive (greater than 0).
+     *
      * @param value a floating point value
      * @param errorMessage the exteption message to use if the check fails
      * @return the validated numeric value
@@ -437,14 +433,12 @@ public class Preconditions {
     /**
      * Ensures that the argument floating point value is a finite number.
      *
-     * <p>A finite number is defined to be both representable (that is, not NaN) and
-     * not infinite (that is neither positive or negative infinity).</p>
+     * <p>A finite number is defined to be both representable (that is, not NaN) and not infinite
+     * (that is neither positive or negative infinity).
      *
      * @param value a floating point value
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated floating point value
-     *
      * @throws IllegalArgumentException if {@code value} was not finite
      */
     public static float checkArgumentFinite(final float value, final String valueName) {
@@ -460,20 +454,18 @@ public class Preconditions {
     /**
      * Ensures that the argument floating point value is within the inclusive range.
      *
-     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers
-     * will always be out of range.</p>
+     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers will
+     * always be out of range.
      *
      * @param value a floating point value
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated floating point value
-     *
      * @throws IllegalArgumentException if {@code value} was not within the range
      */
-    public static float checkArgumentInRange(float value, float lower, float upper,
-            String valueName) {
+    public static float checkArgumentInRange(
+            float value, float lower, float upper, String valueName) {
         if (Float.isNaN(value)) {
             throw new IllegalArgumentException(valueName + " must not be NaN");
         } else if (value < lower) {
@@ -492,20 +484,18 @@ public class Preconditions {
     /**
      * Ensures that the argument floating point value is within the inclusive range.
      *
-     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers
-     * will always be out of range.</p>
+     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers will
+     * always be out of range.
      *
      * @param value a floating point value
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated floating point value
-     *
      * @throws IllegalArgumentException if {@code value} was not within the range
      */
-    public static double checkArgumentInRange(double value, double lower, double upper,
-            String valueName) {
+    public static double checkArgumentInRange(
+            double value, double lower, double upper, String valueName) {
         if (Double.isNaN(value)) {
             throw new IllegalArgumentException(valueName + " must not be NaN");
         } else if (value < lower) {
@@ -528,14 +518,11 @@ public class Preconditions {
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated int value
-     *
      * @throws IllegalArgumentException if {@code value} was not within the range
      */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
-    public static int checkArgumentInRange(int value, int lower, int upper,
-            String valueName) {
+    public static int checkArgumentInRange(int value, int lower, int upper, String valueName) {
         if (value < lower) {
             throw new IllegalArgumentException(
                     String.format(
@@ -556,13 +543,10 @@ public class Preconditions {
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated long value
-     *
      * @throws IllegalArgumentException if {@code value} was not within the range
      */
-    public static long checkArgumentInRange(long value, long lower, long upper,
-            String valueName) {
+    public static long checkArgumentInRange(long value, long lower, long upper, String valueName) {
         if (value < lower) {
             throw new IllegalArgumentException(
                     String.format(
@@ -581,9 +565,7 @@ public class Preconditions {
      *
      * @param value an array of boxed objects
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated array
-     *
      * @throws NullPointerException if the {@code value} or any of its elements were {@code null}
      */
     public static <T> T[] checkArrayElementsNotNull(final T[] value, final String valueName) {
@@ -602,14 +584,12 @@ public class Preconditions {
     }
 
     /**
-     * Ensures that the {@link Collection} is not {@code null}, and none of its elements are
-     * {@code null}.
+     * Ensures that the {@link Collection} is not {@code null}, and none of its elements are {@code
+     * null}.
      *
      * @param value a {@link Collection} of boxed objects
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated {@link Collection}
-     *
      * @throws NullPointerException if the {@code value} or any of its elements were {@code null}
      */
     public static @NonNull <C extends Collection<T>, T> C checkCollectionElementsNotNull(
@@ -635,14 +615,12 @@ public class Preconditions {
      *
      * @param value a {@link Collection} of boxed elements.
      * @param valueName the name of the argument to use if the check fails.
-
      * @return the validated {@link Collection}
-     *
      * @throws NullPointerException if the {@code value} was {@code null}
      * @throws IllegalArgumentException if the {@code value} was empty
      */
-    public static <T> Collection<T> checkCollectionNotEmpty(final Collection<T> value,
-            final String valueName) {
+    public static <T> Collection<T> checkCollectionNotEmpty(
+            final Collection<T> value, final String valueName) {
         if (value == null) {
             throw new NullPointerException(valueName + " must not be null");
         }
@@ -657,9 +635,7 @@ public class Preconditions {
      *
      * @param value an array of elements.
      * @param valueName the name of the argument to use if the check fails.
-
      * @return the validated array
-     *
      * @throws NullPointerException if the {@code value} was {@code null}
      * @throws IllegalArgumentException if the {@code value} was empty
      */
@@ -679,21 +655,19 @@ public class Preconditions {
      *
      * @param supportedValues an array of string values
      * @param value a string value
-     *
      * @return the validated value
-     *
      * @throws NullPointerException if either {@code value} or {@code supportedValues} is null
      * @throws IllegalArgumentException if the {@code value} is not in {@code supportedValues}
      */
     @NonNull
-    public static String checkArgumentIsSupported(final String[] supportedValues,
-            final String value) {
+    public static String checkArgumentIsSupported(
+            final String[] supportedValues, final String value) {
         checkNotNull(value);
         checkNotNull(supportedValues);
 
         if (!contains(supportedValues, value)) {
-            throw new IllegalArgumentException(value + "is not supported "
-                    + Arrays.toString(supportedValues));
+            throw new IllegalArgumentException(
+                    value + "is not supported " + Arrays.toString(supportedValues));
         }
         return value;
     }
@@ -713,21 +687,19 @@ public class Preconditions {
     /**
      * Ensures that all elements in the argument floating point array are within the inclusive range
      *
-     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers
-     * will always be out of range.</p>
+     * <p>While this can be used to range check against +/- infinity, note that all NaN numbers will
+     * always be out of range.
      *
      * @param value a floating point array of values
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated floating point value
-     *
      * @throws IllegalArgumentException if any of the elements in {@code value} were out of range
      * @throws NullPointerException if the {@code value} was {@code null}
      */
-    public static float[] checkArrayElementsInRange(float[] value, float lower, float upper,
-            String valueName) {
+    public static float[] checkArrayElementsInRange(
+            float[] value, float lower, float upper, String valueName) {
         checkNotNull(value, "%s must not be null", valueName);
 
         for (int i = 0; i < value.length; ++i) {
@@ -737,11 +709,13 @@ public class Preconditions {
                 throw new IllegalArgumentException(valueName + "[" + i + "] must not be NaN");
             } else if (v < lower) {
                 throw new IllegalArgumentException(
-                        String.format("%s[%d]: %f is out of range of [%f, %f] (too low)",
+                        String.format(
+                                "%s[%d]: %f is out of range of [%f, %f] (too low)",
                                 valueName, i, v, lower, upper));
             } else if (v > upper) {
                 throw new IllegalArgumentException(
-                        String.format("%s[%d]: %f is out of range of [%f, %f] (too high)",
+                        String.format(
+                                "%s[%d]: %f is out of range of [%f, %f] (too high)",
                                 valueName, i, v, lower, upper));
             }
         }
@@ -756,14 +730,12 @@ public class Preconditions {
      * @param lower the lower endpoint of the inclusive range
      * @param upper the upper endpoint of the inclusive range
      * @param valueName the name of the argument to use if the check fails
-     *
      * @return the validated integer array
-     *
      * @throws IllegalArgumentException if any of the elements in {@code value} were out of range
      * @throws NullPointerException if the {@code value} was {@code null}
      */
-    public static int[] checkArrayElementsInRange(int[] value, int lower, int upper,
-            String valueName) {
+    public static int[] checkArrayElementsInRange(
+            int[] value, int lower, int upper, String valueName) {
         checkNotNull(value, "%s must not be null", valueName);
 
         for (int i = 0; i < value.length; ++i) {
@@ -771,11 +743,13 @@ public class Preconditions {
 
             if (v < lower) {
                 throw new IllegalArgumentException(
-                        String.format("%s[%d]: %d is out of range of [%d, %d] (too low)",
+                        String.format(
+                                "%s[%d]: %d is out of range of [%d, %d] (too low)",
                                 valueName, v, i, lower, upper));
             } else if (v > upper) {
                 throw new IllegalArgumentException(
-                        String.format("%s[%d]: %d is out of range of [%d, %d] (too high)",
+                        String.format(
+                                "%s[%d]: %d is out of range of [%d, %d] (too high)",
                                 valueName, v, i, lower, upper));
             }
         }
@@ -789,8 +763,9 @@ public class Preconditions {
      */
     public static <T> @NonNull T requireNonNullViaRavenwoodRule(@Nullable T t) {
         if (t == null) {
-            throw new IllegalStateException("This operation requires that a RavenwoodRule be "
-                    + "configured to accurately define the expected test environment");
+            throw new IllegalStateException(
+                    "This operation requires that a RavenwoodRule be "
+                            + "configured to accurately define the expected test environment");
         } else {
             return t;
         }
