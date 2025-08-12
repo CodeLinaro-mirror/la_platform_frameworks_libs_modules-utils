@@ -138,15 +138,32 @@ public class Preconditions {
     }
 
     /**
+     * Ensures that an string reference passed as a parameter to the calling method is not empty.
+     *
+     * @param value a string reference
+     * @param name the name of the value
+     * @return the string reference that was validated
+     * @throws IllegalArgumentException if {@code value} is null or an empty string, with a message
+     *     in the format of "name must not be empty"
+     */
+    public static @NonNull <T extends CharSequence> T checkStringNotEmptyWithName(final T value,
+            final @CompileTimeConstant String name) {
+        if (TextUtils.isEmpty(value)) {
+            illegalArgumentExceptionForEmpty(name);
+        }
+        return value;
+    }
+
+    /**
      * Ensures that an object reference passed as a parameter to the calling method is not null.
      *
      * @param reference an object reference
      * @return the non-null reference that was validated
      * @throws NullPointerException if {@code reference} is null
-     * @deprecated - use {@link java.util.Objects.requireNonNull} instead.
+     * @deprecated Use {@link Objects#requireNonNull(Object)} instead.
      */
-    @Deprecated
     @UnsupportedAppUsage
+    @Deprecated
     public static @NonNull <T> T checkNotNull(final T reference) {
         if (reference == null) {
             nullPointerException();
@@ -189,6 +206,24 @@ public class Preconditions {
             final Object... messageArgs) {
         if (reference == null) {
             nullPointerException(messageTemplate, messageArgs);
+        }
+        return reference;
+    }
+
+    /**
+     * Ensures that an object reference passed as a parameter to the calling method is not null.
+     *
+     * @param reference an object reference
+     * @param name the name of the object
+     * @return the non-null reference that was validated
+     * @throws NullPointerException if {@code reference} is null, with a message in the format of
+     *     "name must not be null"
+     */
+    @UnsupportedAppUsage
+    public static @NonNull <T> T checkNotNullWithName(
+            final T reference, final @CompileTimeConstant String name) {
+        if (reference == null) {
+            nullPointerException(name);
         }
         return reference;
     }
@@ -602,9 +637,33 @@ public class Preconditions {
      * @param valueName the name of the argument to use if the check fails.
      * @return the validated {@link Collection}
      * @throws NullPointerException if the {@code value} was {@code null}
-     * @throws IllegalArgumentException if the {@code value} was empty
+     * @throws IllegalArgumentException if the {@code value} was empty, with a message
+     *     in the format of "name must not be empty"
+     * @deprecated Use {@link #checkCollectionNotEmptyWithName(Collection, String)} instead.
      */
+    @Deprecated
     public static <T> Collection<T> checkCollectionNotEmpty(
+            final Collection<T> value, final String valueName) {
+        if (value == null) {
+            nullPointerException(valueName);
+        }
+        if (value.isEmpty()) {
+            illegalArgumentExceptionForEmpty(valueName);
+        }
+        return value;
+    }
+
+    /**
+     * Ensures that the {@link Collection} is not {@code null}, and contains at least one element.
+     *
+     * @param value a {@link Collection} of boxed elements.
+     * @param valueName the name of the argument to use if the check fails.
+     * @return the validated {@link Collection}
+     * @throws NullPointerException if the {@code value} was {@code null}
+     * @throws IllegalArgumentException if the {@code value} was empty, with a message
+     *     in the format of "name must not be empty"
+     */
+    public static <T> Collection<T> checkCollectionNotEmptyWithName(
             final Collection<T> value, final String valueName) {
         if (value == null) {
             nullPointerException(valueName);
