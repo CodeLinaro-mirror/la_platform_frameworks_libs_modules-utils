@@ -859,8 +859,9 @@ public class Preconditions {
 
     @FormatMethod
     private static void illegalArgumentException(
-            final @FormatString @CompileTimeConstant String messageTemplate, final Object... args) {
-        throw new IllegalArgumentException(String.format(messageTemplate, args));
+            final @FormatString @CompileTimeConstant String messageTemplate,
+            final Object... messageArgs) {
+        throw new IllegalArgumentException(String.format(messageTemplate, messageArgs));
     }
 
     private static void checkFlagsArgumentThrow(final int requestedFlags, final int allowedFlags) {
@@ -879,8 +880,8 @@ public class Preconditions {
     @FormatMethod
     private static void illegalStateException(
             final @NonNull @FormatString @CompileTimeConstant String messageTemplate,
-            final Object... args) {
-        throw new IllegalStateException(String.format(messageTemplate, args));
+            final Object... messageArgs) {
+        throw new IllegalStateException(String.format(messageTemplate, messageArgs));
     }
 
     private static void nullPointerException() {
@@ -898,16 +899,8 @@ public class Preconditions {
     @FormatMethod
     private static void nullPointerException(
             final @NonNull @FormatString @CompileTimeConstant String messageTemplate,
-            final Object arg) {
-        throw new NullPointerException(String.format(messageTemplate, arg));
-    }
-
-    @FormatMethod
-    private static void nullPointerException(
-            final @NonNull @FormatString @CompileTimeConstant String messageTemplate,
-            final Object arg1,
-            final Object arg2) {
-        throw new NullPointerException(String.format(messageTemplate, arg1, arg2));
+            final Object... messageArgs) {
+        throw new NullPointerException(String.format(messageTemplate, messageArgs));
     }
 
     private static void securityException(String message) {
