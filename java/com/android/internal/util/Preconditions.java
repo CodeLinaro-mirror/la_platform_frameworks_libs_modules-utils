@@ -22,7 +22,7 @@ import android.annotation.Nullable;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Build;
 import android.text.TextUtils;
-
+import com.google.errorprone.annotations.InlineMe;
 import com.google.errorprone.annotations.CompileTimeConstant;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
@@ -639,10 +639,8 @@ public class Preconditions {
      * @throws NullPointerException if the {@code value} was {@code null}
      * @throws IllegalArgumentException if the {@code value} was empty, with a message
      *     in the format of "name must not be empty"
-     * @deprecated Use {@link #checkCollectionNotEmptyWithName(Collection, String)} instead.
      */
-    @Deprecated
-    public static <T> Collection<T> checkCollectionNotEmpty(
+    public static <T> Collection<T> checkCollectionNotEmptyWithName(
             final Collection<T> value, final String valueName) {
         if (value == null) {
             nullPointerException(valueName);
@@ -662,16 +660,15 @@ public class Preconditions {
      * @throws NullPointerException if the {@code value} was {@code null}
      * @throws IllegalArgumentException if the {@code value} was empty, with a message
      *     in the format of "name must not be empty"
+     * @deprecated Use {@link #checkCollectionNotEmptyWithName(Collection, String)} instead.
      */
-    public static <T> Collection<T> checkCollectionNotEmptyWithName(
+    @Deprecated
+    @InlineMe(
+            replacement = "Preconditions.checkCollectionNotEmptyWithName(value, valueName)",
+            imports = "com.android.internal.util.Preconditions")
+    public static <T> Collection<T> checkCollectionNotEmpty(
             final Collection<T> value, final String valueName) {
-        if (value == null) {
-            nullPointerException(valueName);
-        }
-        if (value.isEmpty()) {
-            illegalArgumentExceptionForEmpty(valueName);
-        }
-        return value;
+        return checkCollectionNotEmptyWithName(value, valueName);
     }
 
     /**
