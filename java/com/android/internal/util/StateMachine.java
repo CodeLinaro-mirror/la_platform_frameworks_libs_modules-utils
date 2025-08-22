@@ -37,7 +37,7 @@ import java.util.Iterator;
 import java.util.Vector;
 
 /**
- * {@hide}
+ * @hide
  *
  * <p>The state machine defined here is a hierarchical state machine which processes messages
  * and can have states arranged hierarchically.</p>
@@ -447,7 +447,7 @@ public class StateMachine {
 
     /**
      * StateMachine logging record.
-     * {@hide}
+     * @hide
      */
     public static class LogRec {
         private StateMachine mSm;
