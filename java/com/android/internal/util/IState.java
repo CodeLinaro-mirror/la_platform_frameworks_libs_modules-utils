@@ -20,7 +20,7 @@ import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Message;
 
 /**
- * {@hide}
+ * @hide
  *
  * The interface for implementing states in a {@link StateMachine}
  */
