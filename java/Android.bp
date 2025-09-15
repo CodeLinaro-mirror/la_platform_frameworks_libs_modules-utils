@@ -64,6 +64,10 @@ java_library {
     visibility: [
         "//visibility:public",
     ],
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
 }
 
 java_library {
