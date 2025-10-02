@@ -2177,11 +2177,11 @@ public class StateMachine {
         pw.println(getName() + ":");
         pw.println(" total records=" + getLogRecCount());
         for (int i = 0; i < getLogRecSize(); i++) {
-            pw.println(" rec[" + i + "]: " + getLogRec(i));
+            pw.println("  rec[" + i + "]: " + getLogRec(i));
             pw.flush();
         }
         final IState curState = getCurrentState();
-        pw.println("curState=" + (curState == null ? "<QUIT>" : curState.getName()));
+        pw.println(" curState=" + (curState == null ? "<QUIT>" : curState.getName()));
     }
 
     @Override
