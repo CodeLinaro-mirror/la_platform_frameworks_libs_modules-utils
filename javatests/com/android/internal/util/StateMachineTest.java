@@ -2024,6 +2024,7 @@ public class StateMachineTest extends TestCase {
     public void testDumpDoesNotThrowNpeAfterQuit() {
         final Hsm1 sm = Hsm1.makeHsm1();
         sm.quitNow();
+        sleep(100); // let the message execute on their own thread
         final StringWriter stringWriter = new StringWriter();
         final PrintWriter printWriter = new PrintWriter(stringWriter);
         sm.dump(null, printWriter, new String[0]);
