@@ -22,7 +22,10 @@ import android.annotation.NonNull;
 
 import java.util.Arrays;
 
-/** Histogram encapsulates StatsD write API calls */
+/**
+ * Histogram encapsulates StatsD write API calls
+ * @deprecated Telemetry Express has been turned down and replaced by Metric Visualizations*/
+@Deprecated
 public final class Histogram {
 
     private final String mMetricId;
