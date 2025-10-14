@@ -65,6 +65,15 @@ public @interface RavenwoodSupported {
     long bug() default 0;
 
     /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
+
+    /**
      * A marker annotation for a class that provides implementation for {@link RavenwoodSupported}
      * methods. It's just for documentation and doesn't do anything at runtime.
      */
