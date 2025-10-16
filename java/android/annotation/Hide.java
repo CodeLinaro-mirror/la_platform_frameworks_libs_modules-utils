@@ -27,6 +27,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+@SuppressWarnings("InvalidHideDocTag") // On purpose @hide for Javadoc only
 /**
  * Indicates that an API is hidden by default, in a similar fashion to the
  * <pre>@hide</pre> javadoc tag.
