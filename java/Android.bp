@@ -64,6 +64,10 @@ java_library {
     visibility: [
         "//visibility:public",
     ],
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
 }
 
 java_library {
@@ -116,6 +120,7 @@ java_library {
 filegroup {
     name: "framework-api-annotations",
     srcs: [
+        ":ravenwood-annotations",
         "android/annotation/Discouraged.java",
         "android/annotation/FlaggedApi.java",
         "android/annotation/IntDef.java",

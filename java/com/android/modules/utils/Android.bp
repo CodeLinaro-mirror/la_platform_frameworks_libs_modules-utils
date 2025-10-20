@@ -86,6 +86,7 @@ java_library {
 java_library {
     name: "modules-xml-utils",
     defaults: ["modules-utils-defaults"],
+    min_sdk_version: "31",
     srcs: [
         ":xml-utils-shared-srcs",
     ],

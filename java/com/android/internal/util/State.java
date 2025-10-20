@@ -22,7 +22,7 @@ import android.os.Build;
 import android.os.Message;
 
 /**
- * {@hide}
+ * @hide
  *
  * The class for implementing states in a StateMachine
  */
