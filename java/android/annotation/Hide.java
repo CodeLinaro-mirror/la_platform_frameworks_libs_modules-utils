@@ -32,10 +32,11 @@ import java.lang.annotation.Target;
  * <pre>@hide</pre> javadoc tag.
  *
  * <p>Note that, in order for this to work, metalava has to be invoked with
- * the flag {@code --hide-annotation android.annotation.Hide}.
- * @hide
+ * the flag {@code --hide-annotation android.annotation.Hide} but the build
+ * does that automatically for `droidstubs` and `java_sdk_library` modules.
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
-@Retention(RetentionPolicy.CLASS)
+@Retention(RetentionPolicy.SOURCE)
 public @interface Hide {
 }
