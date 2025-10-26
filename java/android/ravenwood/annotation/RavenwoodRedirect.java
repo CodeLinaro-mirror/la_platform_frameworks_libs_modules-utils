@@ -84,4 +84,13 @@ public @interface RavenwoodRedirect {
 
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
 }
