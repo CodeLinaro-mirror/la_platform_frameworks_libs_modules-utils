@@ -46,4 +46,9 @@ public @interface RavenwoodKeep {
      * build time behavior.
      */
     boolean conditional() default false;
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }
