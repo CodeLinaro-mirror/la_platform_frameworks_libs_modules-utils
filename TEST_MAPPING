@@ -1,5 +1,10 @@
 // Add tests for all the mainline modules relying on this library.
 {
+  "imports": [
+    {
+      "path": "frameworks/base/ravenwood/test-mapping-frameworks"
+    }
+  ],
   "presubmit": [
     {
       "name": "ModulesUtilsTestingTests"
