@@ -1,0 +1,3 @@
+# Bug component: 1596348
+set noparent
+include platform/frameworks/base:/SDK_OWNERS
