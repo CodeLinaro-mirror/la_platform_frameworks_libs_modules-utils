@@ -36,4 +36,9 @@ import java.lang.annotation.Target;
 public @interface RavenwoodKeepStaticInitializer {
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }

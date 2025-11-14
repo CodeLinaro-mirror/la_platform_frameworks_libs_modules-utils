@@ -44,4 +44,9 @@ public @interface RavenwoodClassLoadHook {
 
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }
