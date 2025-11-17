@@ -2,7 +2,7 @@
 {
   "imports": [
     {
-      "path": "frameworks/base/ravenwood-framework-test-mapping"
+      "path": "frameworks/base"
     }
   ],
   "presubmit": [
