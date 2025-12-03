@@ -18,7 +18,10 @@ package com.android.modules.expresslog;
 
 import android.annotation.NonNull;
 
-/** Counter encapsulates StatsD write API calls */
+/**
+ * Counter encapsulates StatsD write API calls
+ * @deprecated Telemetry Express has been turned down and replaced by Metric Visualizations*/
+@Deprecated
 public final class Counter {
 
     // Not instantiable.
