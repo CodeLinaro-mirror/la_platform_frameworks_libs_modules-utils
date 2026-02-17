@@ -32,6 +32,8 @@ import com.android.modules.utils.TypedXmlSerializer;
 
 import libcore.util.HexEncoding;
 
+import com.google.errorprone.annotations.InlineMe;
+
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlSerializer;
@@ -47,18 +49,18 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 /** @hide */
 @android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class XmlUtils {
-    private static final String STRING_ARRAY_SEPARATOR = ":";
 
     @SuppressWarnings("AndroidFrameworkEfficientXml")
     private static class ForcedTypedXmlSerializer extends XmlSerializerWrapper
             implements TypedXmlSerializer {
-        public ForcedTypedXmlSerializer(XmlSerializer wrapped) {
+        private ForcedTypedXmlSerializer(XmlSerializer wrapped) {
             super(wrapped);
         }
 
@@ -139,13 +141,12 @@ public class XmlUtils {
     @SuppressWarnings("AndroidFrameworkEfficientXml")
     private static class ForcedTypedXmlPullParser extends XmlPullParserWrapper
             implements TypedXmlPullParser {
-        public ForcedTypedXmlPullParser(XmlPullParser wrapped) {
+        private ForcedTypedXmlPullParser(XmlPullParser wrapped) {
             super(wrapped);
         }
 
         @Override
-        public byte[] getAttributeBytesHex(int index)
-                throws XmlPullParserException {
+        public byte[] getAttributeBytesHex(int index) throws XmlPullParserException {
             try {
                 return HexDump.hexStringToByteArray(getAttributeValue(index));
             } catch (Exception e) {
@@ -154,8 +155,7 @@ public class XmlUtils {
         }
 
         @Override
-        public byte[] getAttributeBytesBase64(int index)
-                throws XmlPullParserException {
+        public byte[] getAttributeBytesBase64(int index) throws XmlPullParserException {
             try {
                 return Base64.decode(getAttributeValue(index), Base64.NO_WRAP);
             } catch (Exception e) {
@@ -164,8 +164,7 @@ public class XmlUtils {
         }
 
         @Override
-        public int getAttributeInt(int index)
-                throws XmlPullParserException {
+        public int getAttributeInt(int index) throws XmlPullParserException {
             try {
                 return Integer.parseInt(getAttributeValue(index));
             } catch (Exception e) {
@@ -174,8 +173,7 @@ public class XmlUtils {
         }
 
         @Override
-        public int getAttributeIntHex(int index)
-                throws XmlPullParserException {
+        public int getAttributeIntHex(int index) throws XmlPullParserException {
             try {
                 return Integer.parseInt(getAttributeValue(index), 16);
             } catch (Exception e) {
@@ -184,8 +182,7 @@ public class XmlUtils {
         }
 
         @Override
-        public long getAttributeLong(int index)
-                throws XmlPullParserException {
+        public long getAttributeLong(int index) throws XmlPullParserException {
             try {
                 return Long.parseLong(getAttributeValue(index));
             } catch (Exception e) {
@@ -194,8 +191,7 @@ public class XmlUtils {
         }
 
         @Override
-        public long getAttributeLongHex(int index)
-                throws XmlPullParserException {
+        public long getAttributeLongHex(int index) throws XmlPullParserException {
             try {
                 return Long.parseLong(getAttributeValue(index), 16);
             } catch (Exception e) {
@@ -204,8 +200,7 @@ public class XmlUtils {
         }
 
         @Override
-        public float getAttributeFloat(int index)
-                throws XmlPullParserException {
+        public float getAttributeFloat(int index) throws XmlPullParserException {
             try {
                 return Float.parseFloat(getAttributeValue(index));
             } catch (Exception e) {
@@ -214,8 +209,7 @@ public class XmlUtils {
         }
 
         @Override
-        public double getAttributeDouble(int index)
-                throws XmlPullParserException {
+        public double getAttributeDouble(int index) throws XmlPullParserException {
             try {
                 return Double.parseDouble(getAttributeValue(index));
             } catch (Exception e) {
@@ -224,8 +218,7 @@ public class XmlUtils {
         }
 
         @Override
-        public boolean getAttributeBoolean(int index)
-                throws XmlPullParserException {
+        public boolean getAttributeBoolean(int index) throws XmlPullParserException {
             final String value = getAttributeValue(index);
             if ("true".equalsIgnoreCase(value)) {
                 return true;
@@ -261,19 +254,15 @@ public class XmlUtils {
             throws XmlPullParserException, IOException {
         int outerDepth = parser.getDepth();
         int type;
-        while ((type=parser.next()) != XmlPullParser.END_DOCUMENT
-               && (type != XmlPullParser.END_TAG
-                       || parser.getDepth() > outerDepth)) {
-        }
+        while ((type = parser.next()) != XmlPullParser.END_DOCUMENT
+                && (type != XmlPullParser.END_TAG || parser.getDepth() > outerDepth)) {}
     }
 
-    public static final int
-    convertValueToList(CharSequence value, String[] options, int defaultValue)
-    {
+    public static final int convertValueToList(
+            CharSequence value, String[] options, int defaultValue) {
         if (!TextUtils.isEmpty(value)) {
             for (int i = 0; i < options.length; i++) {
-                if (value.equals(options[i]))
-                    return i;
+                if (value.toString().equals(options[i])) return i;
             }
         }
 
@@ -281,27 +270,24 @@ public class XmlUtils {
     }
 
     @UnsupportedAppUsage
-    public static final boolean
-    convertValueToBoolean(CharSequence value, boolean defaultValue)
-    {
+    public static final boolean convertValueToBoolean(CharSequence value, boolean defaultValue) {
         boolean result = false;
 
         if (TextUtils.isEmpty(value)) {
             return defaultValue;
         }
 
-        if (value.equals("1")
-        ||  value.equals("true")
-        ||  value.equals("TRUE"))
+        if ("1".equals(value.toString())
+                || "true".equals(value.toString())
+                || "TRUE".equals(value.toString())) {
             result = true;
+        }
 
         return result;
     }
 
     @UnsupportedAppUsage
-    public static final int
-    convertValueToInt(CharSequence charSeq, int defaultValue)
-    {
+    public static final int convertValueToInt(CharSequence charSeq, int defaultValue) {
         if (TextUtils.isEmpty(charSeq)) {
             return defaultValue;
         }
@@ -311,7 +297,6 @@ public class XmlUtils {
         // XXX This code is copied from Integer.decode() so we don't
         // have to instantiate an Integer!
 
-        int value;
         int sign = 1;
         int index = 0;
         int len = nm.length();
@@ -324,10 +309,9 @@ public class XmlUtils {
 
         if ('0' == nm.charAt(index)) {
             //  Quick check for a zero by itself
-            if (index == (len - 1))
-                return 0;
+            if (index == (len - 1)) return 0;
 
-            char    c = nm.charAt(index + 1);
+            char c = nm.charAt(index + 1);
 
             if ('x' == c || 'X' == c) {
                 index += 2;
@@ -336,9 +320,7 @@ public class XmlUtils {
                 index++;
                 base = 8;
             }
-        }
-        else if ('#' == nm.charAt(index))
-        {
+        } else if ('#' == nm.charAt(index)) {
             index++;
             base = 16;
         }
@@ -355,19 +337,17 @@ public class XmlUtils {
     }
 
     public static int parseUnsignedIntAttribute(CharSequence charSeq) {
-        String  value = charSeq.toString();
+        String value = charSeq.toString();
 
-        long    bits;
-        int     index = 0;
-        int     len = value.length();
-        int     base = 10;
+        int index = 0;
+        int len = value.length();
+        int base = 10;
 
         if ('0' == value.charAt(index)) {
             //  Quick check for zero by itself
-            if (index == (len - 1))
-                return 0;
+            if (index == (len - 1)) return 0;
 
-            char    c = value.charAt(index + 1);
+            char c = value.charAt(index + 1);
 
             if ('x' == c || 'X' == c) {     //  check for hex
                 index += 2;
@@ -390,7 +370,6 @@ public class XmlUtils {
      *
      * @param val The map to be flattened.
      * @param out Where to write the XML data.
-     *
      * @see #writeMapXml(Map, String, XmlSerializer)
      * @see #writeListXml
      * @see #writeValueXml
@@ -408,20 +387,18 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a List into an output stream as XML.  The list can later be
-     * read back with readListXml().
+     * Flatten a List into an output stream as XML. The list can later be read back with
+     * readListXml().
      *
      * @param val The list to be flattened.
      * @param out Where to write the XML data.
-     *
      * @see #writeListXml(List, String, XmlSerializer)
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readListXml
      */
     public static final void writeListXml(List val, OutputStream out)
-    throws XmlPullParserException, java.io.IOException
-    {
+            throws XmlPullParserException, java.io.IOException {
         TypedXmlSerializer serializer = Xml.newFastSerializer();
         serializer.setOutput(out, StandardCharsets.UTF_8.name());
         serializer.startDocument(null, true);
@@ -431,14 +408,11 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a Map into an XmlSerializer.  The map can later be read back
-     * with readThisMapXml().
+     * Flatten a Map into an XmlSerializer. The map can later be read back with readThisMapXml().
      *
      * @param val The map to be flattened.
-     * @param name Name attribute to include with this list's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this list's tag, or null for none.
      * @param out XmlSerializer to write the map into.
-     *
      * @see #writeMapXml(Map, OutputStream)
      * @see #writeListXml
      * @see #writeValueXml
@@ -450,24 +424,21 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a Map into an XmlSerializer.  The map can later be read back
-     * with readThisMapXml().
+     * Flatten a Map into an XmlSerializer. The map can later be read back with readThisMapXml().
      *
      * @param val The map to be flattened.
-     * @param name Name attribute to include with this list's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this list's tag, or null for none.
      * @param out XmlSerializer to write the map into.
      * @param callback Method to call when an Object type is not recognized.
-     *
+     * @hide
      * @see #writeMapXml(Map, OutputStream)
      * @see #writeListXml
      * @see #writeValueXml
      * @see #readMapXml
-     *
-     * @hide
      */
-    public static final void writeMapXml(Map val, String name, TypedXmlSerializer out,
-            WriteMapCallback callback) throws XmlPullParserException, java.io.IOException {
+    public static final void writeMapXml(
+            Map val, String name, TypedXmlSerializer out, WriteMapCallback callback)
+            throws XmlPullParserException, java.io.IOException {
 
         if (val == null) {
             out.startTag(null, "null");
@@ -486,22 +457,20 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a Map into an XmlSerializer.  The map can later be read back
-     * with readThisMapXml(). This method presumes that the start tag and
-     * name attribute have already been written and does not write an end tag.
+     * Flatten a Map into an XmlSerializer. The map can later be read back with readThisMapXml().
+     * This method presumes that the start tag and name attribute have already been written and does
+     * not write an end tag.
      *
      * @param val The map to be flattened.
      * @param out XmlSerializer to write the map into.
-     *
+     * @hide
      * @see #writeMapXml(Map, OutputStream)
      * @see #writeListXml
      * @see #writeValueXml
      * @see #readMapXml
-     *
-     * @hide
      */
-    public static final void writeMapXml(Map val, TypedXmlSerializer out,
-            WriteMapCallback callback) throws XmlPullParserException, java.io.IOException {
+    public static final void writeMapXml(Map val, TypedXmlSerializer out, WriteMapCallback callback)
+            throws XmlPullParserException, java.io.IOException {
         if (val == null) {
             return;
         }
@@ -510,28 +479,24 @@ public class XmlUtils {
         Iterator i = s.iterator();
 
         while (i.hasNext()) {
-            Map.Entry e = (Map.Entry)i.next();
-            writeValueXml(e.getValue(), (String)e.getKey(), out, callback);
+            Map.Entry e = (Map.Entry) i.next();
+            writeValueXml(e.getValue(), (String) e.getKey(), out, callback);
         }
     }
 
     /**
-     * Flatten a List into an XmlSerializer.  The list can later be read back
-     * with readThisListXml().
+     * Flatten a List into an XmlSerializer. The list can later be read back with readThisListXml().
      *
      * @param val The list to be flattened.
-     * @param name Name attribute to include with this list's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this list's tag, or null for none.
      * @param out XmlSerializer to write the list into.
-     *
      * @see #writeListXml(List, OutputStream)
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readListXml
      */
     public static final void writeListXml(List val, String name, TypedXmlSerializer out)
-    throws XmlPullParserException, java.io.IOException
-    {
+            throws XmlPullParserException, java.io.IOException {
         if (val == null) {
             out.startTag(null, "null");
             out.endTag(null, "null");
@@ -544,7 +509,7 @@ public class XmlUtils {
         }
 
         int N = val.size();
-        int i=0;
+        int i = 0;
         while (i < N) {
             writeValueXml(val.get(i), null, out);
             i++;
@@ -574,19 +539,16 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a byte[] into an XmlSerializer.  The list can later be read back
-     * with readThisByteArrayXml().
+     * Flatten a byte[] into an XmlSerializer. The list can later be read back with
+     * readThisByteArrayXml().
      *
      * @param val The byte array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      */
-    public static final void writeByteArrayXml(byte[] val, String name,
-            TypedXmlSerializer out)
+    public static final void writeByteArrayXml(byte[] val, String name, TypedXmlSerializer out)
             throws XmlPullParserException, java.io.IOException {
 
         if (val == null) {
@@ -603,26 +565,23 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        out.text(HexEncoding.encodeToString(val).toLowerCase());
+        out.text(HexEncoding.encodeToString(val).toLowerCase(Locale.ROOT));
 
         out.endTag(null, "byte-array");
     }
 
     /**
-     * Flatten an int[] into an XmlSerializer.  The list can later be read back
-     * with readThisIntArrayXml().
+     * Flatten an int[] into an XmlSerializer. The list can later be read back with
+     * readThisIntArrayXml().
      *
      * @param val The int array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readThisIntArrayXml
      */
-    public static final void writeIntArrayXml(int[] val, String name,
-            TypedXmlSerializer out)
+    public static final void writeIntArrayXml(int[] val, String name, TypedXmlSerializer out)
             throws XmlPullParserException, java.io.IOException {
 
         if (val == null) {
@@ -639,7 +598,7 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             out.startTag(null, "item");
             out.attributeInt(null, "value", val[i]);
             out.endTag(null, "item");
@@ -649,14 +608,12 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a long[] into an XmlSerializer.  The list can later be read back
-     * with readThisLongArrayXml().
+     * Flatten a long[] into an XmlSerializer. The list can later be read back with
+     * readThisLongArrayXml().
      *
      * @param val The long array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readThisIntArrayXml
@@ -678,7 +635,7 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             out.startTag(null, "item");
             out.attributeLong(null, "value", val[i]);
             out.endTag(null, "item");
@@ -688,14 +645,12 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a double[] into an XmlSerializer.  The list can later be read back
-     * with readThisDoubleArrayXml().
+     * Flatten a double[] into an XmlSerializer. The list can later be read back with
+     * readThisDoubleArrayXml().
      *
      * @param val The double array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readThisIntArrayXml
@@ -717,7 +672,7 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             out.startTag(null, "item");
             out.attributeDouble(null, "value", val[i]);
             out.endTag(null, "item");
@@ -727,14 +682,12 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a String[] into an XmlSerializer.  The list can later be read back
-     * with readThisStringArrayXml().
+     * Flatten a String[] into an XmlSerializer. The list can later be read back with
+     * readThisStringArrayXml().
      *
      * @param val The String array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readThisIntArrayXml
@@ -756,7 +709,7 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             out.startTag(null, "item");
             out.attribute(null, "value", val[i]);
             out.endTag(null, "item");
@@ -766,20 +719,19 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten a boolean[] into an XmlSerializer.  The list can later be read back
-     * with readThisBooleanArrayXml().
+     * Flatten a boolean[] into an XmlSerializer. The list can later be read back with
+     * readThisBooleanArrayXml().
      *
      * @param val The boolean array to be flattened.
-     * @param name Name attribute to include with this array's tag, or null for
-     *             none.
+     * @param name Name attribute to include with this array's tag, or null for none.
      * @param out XmlSerializer to write the array into.
-     *
      * @see #writeMapXml
      * @see #writeValueXml
      * @see #readThisIntArrayXml
      */
-    public static final void writeBooleanArrayXml(boolean[] val, String name,
-            TypedXmlSerializer out) throws XmlPullParserException, java.io.IOException {
+    public static final void writeBooleanArrayXml(
+            boolean[] val, String name, TypedXmlSerializer out)
+            throws XmlPullParserException, java.io.IOException {
 
         if (val == null) {
             out.startTag(null, "null");
@@ -795,7 +747,7 @@ public class XmlUtils {
         final int N = val.length;
         out.attributeInt(null, "num", N);
 
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             out.startTag(null, "item");
             out.attributeBoolean(null, "value", val[i]);
             out.endTag(null, "item");
@@ -805,23 +757,24 @@ public class XmlUtils {
     }
 
     @Deprecated
+    @InlineMe(
+            replacement = "XmlUtils.writeValueXml(v, name, XmlUtils.makeTyped(out))",
+            imports = "com.android.internal.util.XmlUtils")
     public static final void writeValueXml(Object v, String name, XmlSerializer out)
             throws XmlPullParserException, java.io.IOException {
         writeValueXml(v, name, XmlUtils.makeTyped(out));
     }
 
     /**
-     * Flatten an object's value into an XmlSerializer.  The value can later
-     * be read back with readThisValueXml().
+     * Flatten an object's value into an XmlSerializer. The value can later be read back with
+     * readThisValueXml().
      *
-     * Currently supported value types are: null, String, Integer, Long,
-     * Float, Double Boolean, Map, List.
+     * <p>Currently supported value types are: null, String, Integer, Long, Float, Double Boolean,
+     * Map, List.
      *
      * @param v The object to be flattened.
-     * @param name Name attribute to include with this value's tag, or null
-     *             for none.
+     * @param name Name attribute to include with this value's tag, or null for none.
      * @param out XmlSerializer to write the object into.
-     *
      * @see #writeMapXml
      * @see #writeListXml
      * @see #readValueXml
@@ -832,31 +785,29 @@ public class XmlUtils {
     }
 
     /**
-     * Flatten an object's value into an XmlSerializer.  The value can later
-     * be read back with readThisValueXml().
+     * Flatten an object's value into an XmlSerializer. The value can later be read back with
+     * readThisValueXml().
      *
-     * Currently supported value types are: null, String, Integer, Long,
-     * Float, Double Boolean, Map, List.
+     * <p>Currently supported value types are: null, String, Integer, Long, Float, Double Boolean,
+     * Map, List.
      *
      * @param v The object to be flattened.
-     * @param name Name attribute to include with this value's tag, or null
-     *             for none.
+     * @param name Name attribute to include with this value's tag, or null for none.
      * @param out XmlSerializer to write the object into.
      * @param callback Handler for Object types not recognized.
-     *
      * @see #writeMapXml
      * @see #writeListXml
      * @see #readValueXml
      */
-    private static final void writeValueXml(Object v, String name, TypedXmlSerializer out,
-            WriteMapCallback callback)  throws XmlPullParserException, java.io.IOException {
+    private static final void writeValueXml(
+            Object v, String name, TypedXmlSerializer out, WriteMapCallback callback)
+            throws XmlPullParserException, java.io.IOException {
         if (v == null) {
             out.startTag(null, "null");
             if (name != null) {
                 out.attribute(null, "name", name);
             }
             out.endTag(null, "null");
-            return;
         } else if (v instanceof String) {
             out.startTag(null, "string");
             if (name != null) {
@@ -864,7 +815,6 @@ public class XmlUtils {
             }
             out.text(v.toString());
             out.endTag(null, "string");
-            return;
         } else if (v instanceof Integer) {
             out.startTag(null, "int");
             if (name != null) {
@@ -901,32 +851,23 @@ public class XmlUtils {
             out.attributeBoolean(null, "value", (boolean) v);
             out.endTag(null, "boolean");
         } else if (v instanceof byte[]) {
-            writeByteArrayXml((byte[])v, name, out);
-            return;
+            writeByteArrayXml((byte[]) v, name, out);
         } else if (v instanceof int[]) {
-            writeIntArrayXml((int[])v, name, out);
-            return;
+            writeIntArrayXml((int[]) v, name, out);
         } else if (v instanceof long[]) {
-            writeLongArrayXml((long[])v, name, out);
-            return;
+            writeLongArrayXml((long[]) v, name, out);
         } else if (v instanceof double[]) {
-            writeDoubleArrayXml((double[])v, name, out);
-            return;
+            writeDoubleArrayXml((double[]) v, name, out);
         } else if (v instanceof String[]) {
-            writeStringArrayXml((String[])v, name, out);
-            return;
+            writeStringArrayXml((String[]) v, name, out);
         } else if (v instanceof boolean[]) {
-            writeBooleanArrayXml((boolean[])v, name, out);
-            return;
+            writeBooleanArrayXml((boolean[]) v, name, out);
         } else if (v instanceof Map) {
-            writeMapXml((Map)v, name, out);
-            return;
+            writeMapXml((Map) v, name, out);
         } else if (v instanceof List) {
             writeListXml((List) v, name, out);
-            return;
         } else if (v instanceof Set) {
             writeSetXml((Set) v, name, out);
-            return;
         } else if (v instanceof CharSequence) {
             // XXX This is to allow us to at least write something if
             // we encounter styled text...  but it means we will drop all
@@ -937,10 +878,8 @@ public class XmlUtils {
             }
             out.text(v.toString());
             out.endTag(null, "string");
-            return;
         } else if (callback != null) {
             callback.writeUnknownObject(v, name, out);
-            return;
         } else {
             throw new RuntimeException("writeValueXml: unable to write value " + v);
         }
@@ -951,9 +890,7 @@ public class XmlUtils {
      * previously have been written by writeMapXml().
      *
      * @param in The InputStream from which to read.
-     *
      * @return HashMap The resulting map.
-     *
      * @see #readListXml
      * @see #readValueXml
      * @see #readThisMapXml
@@ -973,9 +910,7 @@ public class XmlUtils {
      * previously have been written by writeListXml().
      *
      * @param in The InputStream from which to read.
-     *
      * @return ArrayList The resulting list.
-     *
      * @see #readMapXml
      * @see #readValueXml
      * @see #readThisListXml
@@ -985,7 +920,7 @@ public class XmlUtils {
             throws XmlPullParserException, java.io.IOException {
         TypedXmlPullParser parser = Xml.newFastPullParser();
         parser.setInput(in, StandardCharsets.UTF_8.name());
-        return (ArrayList)readValueXml(parser, new String[1]);
+        return (ArrayList) readValueXml(parser, new String[1]);
     }
 
 
@@ -994,12 +929,7 @@ public class XmlUtils {
      * previously have been written by writeSetXml().
      *
      * @param in The InputStream from which to read.
-     *
      * @return HashSet The resulting set.
-     *
-     * @throws XmlPullParserException
-     * @throws java.io.IOException
-     *
      * @see #readValueXml
      * @see #readThisSetXml
      * @see #writeSetXml
@@ -1012,201 +942,186 @@ public class XmlUtils {
     }
 
     /**
-     * Read a HashMap object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeMapXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the map.
+     * Read a HashMap object from an XmlPullParser. The XML data could previously have been
+     * generated by writeMapXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the map.
      *
      * @param parser The XmlPullParser from which to read the map data.
      * @param endTag Name of the tag that will end the map, usually "map".
-     * @param name An array of one string, used to return the name attribute
-     *             of the map's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the map's tag.
      * @return HashMap The newly generated map.
-     *
      * @see #readMapXml
      */
-    public static final HashMap<String, ?> readThisMapXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final HashMap<String, ?> readThisMapXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
         return readThisMapXml(parser, endTag, name, null);
     }
 
     /**
-     * Read a HashMap object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeMapXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the map.
+     * Read a HashMap object from an XmlPullParser. The XML data could previously have been
+     * generated by writeMapXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the map.
      *
      * @param parser The XmlPullParser from which to read the map data.
      * @param endTag Name of the tag that will end the map, usually "map".
-     * @param name An array of one string, used to return the name attribute
-     *             of the map's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the map's tag.
      * @return HashMap The newly generated map.
-     *
-     * @see #readMapXml
      * @hide
+     * @see #readMapXml
      */
-    public static final HashMap<String, ?> readThisMapXml(TypedXmlPullParser parser, String endTag,
-            String[] name, ReadMapCallback callback)
+    public static final HashMap<String, ?> readThisMapXml(
+            TypedXmlPullParser parser, String endTag, String[] name, ReadMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
         HashMap<String, Object> map = new HashMap<String, Object>();
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 Object val = readThisValueXml(parser, name, callback, false);
                 map.put(name[0], val);
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return map;
                 }
                 throw new XmlPullParserException(
-                    "Expected " + endTag + " end tag at: " + parser.getName());
+                        "Expected " + endTag + " end tag at: " + parser.getName());
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-            "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
      * Like {@link #readThisMapXml}, but returns an ArrayMap instead of HashMap.
+     *
      * @hide
      */
-    public static final ArrayMap<String, ?> readThisArrayMapXml(TypedXmlPullParser parser,
-            String endTag, String[] name, ReadMapCallback callback)
+    public static final ArrayMap<String, ?> readThisArrayMapXml(
+            TypedXmlPullParser parser, String endTag, String[] name, ReadMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
         ArrayMap<String, Object> map = new ArrayMap<>();
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 Object val = readThisValueXml(parser, name, callback, true);
                 map.put(name[0], val);
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return map;
                 }
                 throw new XmlPullParserException(
-                    "Expected " + endTag + " end tag at: " + parser.getName());
+                        "Expected " + endTag + " end tag at: " + parser.getName());
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-            "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read an ArrayList object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeListXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read an ArrayList object from an XmlPullParser. The XML data could previously have been
+     * generated by writeListXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "list".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return HashMap The newly generated list.
-     *
      * @see #readListXml
      */
-    public static final ArrayList readThisListXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final ArrayList readThisListXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
         return readThisListXml(parser, endTag, name, null, false);
     }
 
     /**
-     * Read an ArrayList object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeListXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read an ArrayList object from an XmlPullParser. The XML data could previously have been
+     * generated by writeListXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "list".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return HashMap The newly generated list.
-     *
      * @see #readListXml
      */
-    private static final ArrayList readThisListXml(TypedXmlPullParser parser, String endTag,
-            String[] name, ReadMapCallback callback, boolean arrayMap)
+    private static final ArrayList readThisListXml(
+            TypedXmlPullParser parser,
+            String endTag,
+            String[] name,
+            ReadMapCallback callback,
+            boolean arrayMap)
             throws XmlPullParserException, java.io.IOException {
         ArrayList list = new ArrayList();
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 Object val = readThisValueXml(parser, name, callback, arrayMap);
                 list.add(val);
-                //System.out.println("Adding to list: " + val);
-            } else if (eventType == parser.END_TAG) {
+                // System.out.println("Adding to list: " + val);
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return list;
                 }
                 throw new XmlPullParserException(
-                    "Expected " + endTag + " end tag at: " + parser.getName());
+                        "Expected " + endTag + " end tag at: " + parser.getName());
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-            "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a HashSet object from an XmlPullParser. The XML data could previously
-     * have been generated by writeSetXml(). The XmlPullParser must be positioned
-     * <em>after</em> the tag that begins the set.
+     * Read a HashSet object from an XmlPullParser. The XML data could previously have been
+     * generated by writeSetXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the set.
      *
      * @param parser The XmlPullParser from which to read the set data.
      * @param endTag Name of the tag that will end the set, usually "set".
-     * @param name An array of one string, used to return the name attribute
-     *             of the set's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the set's tag.
      * @return HashSet The newly generated set.
-     *
-     * @throws XmlPullParserException
-     * @throws java.io.IOException
-     *
      * @see #readSetXml
      */
-    public static final HashSet readThisSetXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final HashSet readThisSetXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
         return readThisSetXml(parser, endTag, name, null, false);
     }
 
     /**
-     * Read a HashSet object from an XmlPullParser. The XML data could previously
-     * have been generated by writeSetXml(). The XmlPullParser must be positioned
-     * <em>after</em> the tag that begins the set.
+     * Read a HashSet object from an XmlPullParser. The XML data could previously have been
+     * generated by writeSetXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the set.
      *
      * @param parser The XmlPullParser from which to read the set data.
      * @param endTag Name of the tag that will end the set, usually "set".
-     * @param name An array of one string, used to return the name attribute
-     *             of the set's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the set's tag.
      * @return HashSet The newly generated set.
-     *
-     * @throws XmlPullParserException
-     * @throws java.io.IOException
-     *
-     * @see #readSetXml
      * @hide
+     * @see #readSetXml
      */
-    private static final HashSet readThisSetXml(TypedXmlPullParser parser, String endTag,
-            String[] name, ReadMapCallback callback, boolean arrayMap)
+    private static final HashSet readThisSetXml(
+            TypedXmlPullParser parser,
+            String endTag,
+            String[] name,
+            ReadMapCallback callback,
+            boolean arrayMap)
             throws XmlPullParserException, java.io.IOException {
         HashSet set = new HashSet();
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 Object val = readThisValueXml(parser, name, callback, arrayMap);
                 set.add(val);
-                //System.out.println("Adding to set: " + val);
-            } else if (eventType == parser.END_TAG) {
+                // System.out.println("Adding to set: " + val);
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return set;
                 }
@@ -1214,28 +1129,24 @@ public class XmlUtils {
                         "Expected " + endTag + " end tag at: " + parser.getName());
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-                "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a byte[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeByteArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read a byte[] object from an XmlPullParser. The XML data could previously have been generated
+     * by writeByteArrayXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "list".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated byte[].
-     *
      * @see #writeByteArrayXml
      */
-    public static final byte[] readThisByteArrayXml(TypedXmlPullParser parser,
-            String endTag, String[] name)
+    public static final byte[] readThisByteArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
             throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
@@ -1246,7 +1157,7 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.TEXT) {
+            if (eventType == XmlPullParser.TEXT) {
                 if (num > 0) {
                     String values = parser.getText();
                     if (values == null || values.length() != num * 2) {
@@ -1255,38 +1166,33 @@ public class XmlUtils {
                     }
                     array = HexEncoding.decode(values);
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else {
                     throw new XmlPullParserException(
-                            "Expected " + endTag + " end tag at: "
-                                    + parser.getName());
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-                "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read an int[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeIntArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read an int[] object from an XmlPullParser. The XML data could previously have been generated
+     * by writeIntArrayXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "list".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated int[].
-     *
      * @see #readListXml
      */
-    public static final int[] readThisIntArrayXml(TypedXmlPullParser parser,
-            String endTag, String[] name)
+    public static final int[] readThisIntArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
             throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
@@ -1297,47 +1203,41 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 if (parser.getName().equals("item")) {
                     array[i] = parser.getAttributeInt(null, "value");
                 } else {
-                    throw new XmlPullParserException(
-                            "Expected item tag at: " + parser.getName());
+                    throw new XmlPullParserException("Expected item tag at: " + parser.getName());
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else if (parser.getName().equals("item")) {
                     i++;
                 } else {
                     throw new XmlPullParserException(
-                        "Expected " + endTag + " end tag at: "
-                        + parser.getName());
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-            "Document ended before " + endTag + " end tag");
+        throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a long[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeLongArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read a long[] object from an XmlPullParser. The XML data could previously have been generated
+     * by writeLongArrayXml(). The XmlPullParser must be positioned <em>after</em> the tag that
+     * begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "list".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated long[].
-     *
      * @see #readListXml
      */
-    public static final long[] readThisLongArrayXml(TypedXmlPullParser parser,
-            String endTag, String[] name)
+    public static final long[] readThisLongArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
             throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
@@ -1348,44 +1248,42 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 if (parser.getName().equals("item")) {
                     array[i] = parser.getAttributeLong(null, "value");
                 } else {
                     throw new XmlPullParserException("Expected item tag at: " + parser.getName());
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else if (parser.getName().equals("item")) {
                     i++;
                 } else {
-                    throw new XmlPullParserException("Expected " + endTag + " end tag at: " +
-                            parser.getName());
+                    throw new XmlPullParserException(
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
         throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a double[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeDoubleArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read a double[] object from an XmlPullParser. The XML data could previously have been
+     * generated by writeDoubleArrayXml(). The XmlPullParser must be positioned <em>after</em> the
+     * tag that begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "double-array".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated double[].
-     *
      * @see #readListXml
      */
-    public static final double[] readThisDoubleArrayXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final double[] readThisDoubleArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
         parser.next();
@@ -1395,44 +1293,42 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 if (parser.getName().equals("item")) {
                     array[i] = parser.getAttributeDouble(null, "value");
                 } else {
                     throw new XmlPullParserException("Expected item tag at: " + parser.getName());
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else if (parser.getName().equals("item")) {
                     i++;
                 } else {
-                    throw new XmlPullParserException("Expected " + endTag + " end tag at: " +
-                            parser.getName());
+                    throw new XmlPullParserException(
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
         throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a String[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeStringArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read a String[] object from an XmlPullParser. The XML data could previously have been
+     * generated by writeStringArrayXml(). The XmlPullParser must be positioned <em>after</em> the
+     * tag that begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "string-array".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated String[].
-     *
      * @see #readListXml
      */
-    public static final String[] readThisStringArrayXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final String[] readThisStringArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
         parser.next();
@@ -1442,44 +1338,42 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 if (parser.getName().equals("item")) {
                     array[i] = parser.getAttributeValue(null, "value");
                 } else {
                     throw new XmlPullParserException("Expected item tag at: " + parser.getName());
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else if (parser.getName().equals("item")) {
                     i++;
                 } else {
-                    throw new XmlPullParserException("Expected " + endTag + " end tag at: " +
-                            parser.getName());
+                    throw new XmlPullParserException(
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
         throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a boolean[] object from an XmlPullParser.  The XML data could
-     * previously have been generated by writeBooleanArrayXml().  The XmlPullParser
-     * must be positioned <em>after</em> the tag that begins the list.
+     * Read a boolean[] object from an XmlPullParser. The XML data could previously have been
+     * generated by writeBooleanArrayXml(). The XmlPullParser must be positioned <em>after</em> the
+     * tag that begins the list.
      *
      * @param parser The XmlPullParser from which to read the list data.
      * @param endTag Name of the tag that will end the list, usually "string-array".
-     * @param name An array of one string, used to return the name attribute
-     *             of the list's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the list's tag.
      * @return Returns a newly generated boolean[].
-     *
      * @see #readListXml
      */
-    public static final boolean[] readThisBooleanArrayXml(TypedXmlPullParser parser, String endTag,
-            String[] name) throws XmlPullParserException, java.io.IOException {
+    public static final boolean[] readThisBooleanArrayXml(
+            TypedXmlPullParser parser, String endTag, String[] name)
+            throws XmlPullParserException, java.io.IOException {
 
         int num = parser.getAttributeInt(null, "num");
         parser.next();
@@ -1489,63 +1383,55 @@ public class XmlUtils {
 
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 if (parser.getName().equals("item")) {
                     array[i] = parser.getAttributeBoolean(null, "value");
                 } else {
                     throw new XmlPullParserException("Expected item tag at: " + parser.getName());
                 }
-            } else if (eventType == parser.END_TAG) {
+            } else if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(endTag)) {
                     return array;
                 } else if (parser.getName().equals("item")) {
                     i++;
                 } else {
-                    throw new XmlPullParserException("Expected " + endTag + " end tag at: " +
-                            parser.getName());
+                    throw new XmlPullParserException(
+                            "Expected " + endTag + " end tag at: " + parser.getName());
                 }
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
         throw new XmlPullParserException("Document ended before " + endTag + " end tag");
     }
 
     /**
-     * Read a flattened object from an XmlPullParser.  The XML data could
-     * previously have been written with writeMapXml(), writeListXml(), or
-     * writeValueXml().  The XmlPullParser must be positioned <em>at</em> the
-     * tag that defines the value.
+     * Read a flattened object from an XmlPullParser. The XML data could previously have been
+     * written with writeMapXml(), writeListXml(), or writeValueXml(). The XmlPullParser must be
+     * positioned <em>at</em> the tag that defines the value.
      *
      * @param parser The XmlPullParser from which to read the object.
-     * @param name An array of one string, used to return the name attribute
-     *             of the value's tag.
-     *
+     * @param name An array of one string, used to return the name attribute of the value's tag.
      * @return Object The newly generated value object.
-     *
      * @see #readMapXml
      * @see #readListXml
      * @see #writeValueXml
      */
     public static final Object readValueXml(TypedXmlPullParser parser, String[] name)
-    throws XmlPullParserException, java.io.IOException
-    {
+            throws XmlPullParserException, java.io.IOException {
         int eventType = parser.getEventType();
         do {
-            if (eventType == parser.START_TAG) {
+            if (eventType == XmlPullParser.START_TAG) {
                 return readThisValueXml(parser, name, null, false);
-            } else if (eventType == parser.END_TAG) {
-                throw new XmlPullParserException(
-                    "Unexpected end tag at: " + parser.getName());
-            } else if (eventType == parser.TEXT) {
-                throw new XmlPullParserException(
-                    "Unexpected text: " + parser.getText());
+            } else if (eventType == XmlPullParser.END_TAG) {
+                throw new XmlPullParserException("Unexpected end tag at: " + parser.getName());
+            } else if (eventType == XmlPullParser.TEXT) {
+                throw new XmlPullParserException("Unexpected text: " + parser.getText());
             }
             eventType = parser.next();
-        } while (eventType != parser.END_DOCUMENT);
+        } while (eventType != XmlPullParser.END_DOCUMENT);
 
-        throw new XmlPullParserException(
-            "Unexpected end of document");
+        throw new XmlPullParserException("Unexpected end of document");
     }
 
     private static final Object readThisValueXml(TypedXmlPullParser parser, String[] name,
@@ -1563,24 +1449,23 @@ public class XmlUtils {
         } else if (tagName.equals("string")) {
             final StringBuilder value = new StringBuilder();
             int eventType;
-            while ((eventType = parser.next()) != parser.END_DOCUMENT) {
-                if (eventType == parser.END_TAG) {
+            while ((eventType = parser.next()) != XmlPullParser.END_DOCUMENT) {
+                if (eventType == XmlPullParser.END_TAG) {
                     if (parser.getName().equals("string")) {
                         name[0] = valueName;
                         //System.out.println("Returning value for " + valueName + ": " + value);
                         return value.toString();
                     }
                     throw new XmlPullParserException(
-                        "Unexpected end tag in <string>: " + parser.getName());
-                } else if (eventType == parser.TEXT) {
+                            "Unexpected end tag in <string>: " + parser.getName());
+                } else if (eventType == XmlPullParser.TEXT) {
                     value.append(parser.getText());
-                } else if (eventType == parser.START_TAG) {
+                } else if (eventType == XmlPullParser.START_TAG) {
                     throw new XmlPullParserException(
-                        "Unexpected start tag in <string>: " + parser.getName());
+                            "Unexpected start tag in <string>: " + parser.getName());
                 }
             }
-            throw new XmlPullParserException(
-                "Unexpected end of document in <string>");
+            throw new XmlPullParserException("Unexpected end of document in <string>");
         } else if ((res = readThisPrimitiveValueXml(parser, tagName)) != null) {
             // all work already done by readThisPrimitiveValueXml
         } else if (tagName.equals("byte-array")) {
@@ -1615,9 +1500,10 @@ public class XmlUtils {
             return res;
         } else if (tagName.equals("map")) {
             parser.next();
-            res = arrayMap
-                    ? readThisArrayMapXml(parser, "map", name, callback)
-                    : readThisMapXml(parser, "map", name, callback);
+            res =
+                    arrayMap
+                            ? readThisArrayMapXml(parser, "map", name, callback)
+                            : readThisMapXml(parser, "map", name, callback);
             name[0] = valueName;
             //System.out.println("Returning value for " + valueName + ": " + res);
             return res;
@@ -1643,25 +1529,24 @@ public class XmlUtils {
 
         // Skip through to end tag.
         int eventType;
-        while ((eventType = parser.next()) != parser.END_DOCUMENT) {
-            if (eventType == parser.END_TAG) {
+        while ((eventType = parser.next()) != XmlPullParser.END_DOCUMENT) {
+            if (eventType == XmlPullParser.END_TAG) {
                 if (parser.getName().equals(tagName)) {
                     name[0] = valueName;
                     //System.out.println("Returning value for " + valueName + ": " + res);
                     return res;
                 }
                 throw new XmlPullParserException(
-                    "Unexpected end tag in <" + tagName + ">: " + parser.getName());
-            } else if (eventType == parser.TEXT) {
+                        "Unexpected end tag in <" + tagName + ">: " + parser.getName());
+            } else if (eventType == XmlPullParser.TEXT) {
                 throw new XmlPullParserException(
-                "Unexpected text in <" + tagName + ">: " + parser.getName());
-            } else if (eventType == parser.START_TAG) {
+                        "Unexpected text in <" + tagName + ">: " + parser.getName());
+            } else if (eventType == XmlPullParser.START_TAG) {
                 throw new XmlPullParserException(
-                    "Unexpected start tag in <" + tagName + ">: " + parser.getName());
+                        "Unexpected start tag in <" + tagName + ">: " + parser.getName());
             }
         }
-        throw new XmlPullParserException(
-            "Unexpected end of document in <" + tagName + ">");
+        throw new XmlPullParserException("Unexpected end of document in <" + tagName + ">");
     }
 
     private static final Object readThisPrimitiveValueXml(TypedXmlPullParser parser, String tagName)
@@ -1682,44 +1567,42 @@ public class XmlUtils {
     }
 
     @UnsupportedAppUsage
-    public static final void beginDocument(XmlPullParser parser, String firstElementName) throws XmlPullParserException, IOException
-    {
+    public static final void beginDocument(XmlPullParser parser, String firstElementName)
+            throws XmlPullParserException, IOException {
         int type;
-        while ((type=parser.next()) != parser.START_TAG
-                   && type != parser.END_DOCUMENT) {
-            ;
-        }
+        while ((type = parser.next()) != XmlPullParser.START_TAG
+                && type != XmlPullParser.END_DOCUMENT) {}
 
-        if (type != parser.START_TAG) {
+        if (type != XmlPullParser.START_TAG) {
             throw new XmlPullParserException("No start tag found");
         }
 
         if (!parser.getName().equals(firstElementName)) {
-            throw new XmlPullParserException("Unexpected start tag: found " + parser.getName() +
-                    ", expected " + firstElementName);
+            throw new XmlPullParserException(
+                    "Unexpected start tag: found "
+                            + parser.getName()
+                            + ", expected "
+                            + firstElementName);
         }
     }
 
     @UnsupportedAppUsage
-    public static final void nextElement(XmlPullParser parser) throws XmlPullParserException, IOException
-    {
+    public static final void nextElement(XmlPullParser parser)
+            throws XmlPullParserException, IOException {
         int type;
-        while ((type=parser.next()) != parser.START_TAG
-                   && type != parser.END_DOCUMENT) {
-            ;
-        }
+        while ((type = parser.next()) != XmlPullParser.START_TAG
+                && type != XmlPullParser.END_DOCUMENT) {}
     }
 
     public static boolean nextElementWithin(XmlPullParser parser, int outerDepth)
             throws IOException, XmlPullParserException {
-        for (;;) {
+        for (; ; ) {
             int type = parser.next();
             if (type == XmlPullParser.END_DOCUMENT
                     || (type == XmlPullParser.END_TAG && parser.getDepth() == outerDepth)) {
                 return false;
             }
-            if (type == XmlPullParser.START_TAG
-                    && parser.getDepth() == outerDepth + 1) {
+            if (type == XmlPullParser.START_TAG && parser.getDepth() == outerDepth + 1) {
                 return true;
             }
         }
@@ -1941,26 +1824,26 @@ public class XmlUtils {
     /** @hide */
     public interface WriteMapCallback {
         /**
-         * Called from writeMapXml when an Object type is not recognized. The implementer
-         * must write out the entire element including start and end tags.
+         * Called from writeMapXml when an Object type is not recognized. The implementer must write
+         * out the entire element including start and end tags.
          *
          * @param v The object to be written out
-         * @param name The mapping key for v. Must be written into the "name" attribute of the
-         *             start tag.
+         * @param name The mapping key for v. Must be written into the "name" attribute of the start
+         *     tag.
          * @param out The XML output stream.
          * @throws XmlPullParserException on unrecognized Object type.
          * @throws IOException on XmlSerializer serialization errors.
          * @hide
          */
-         public void writeUnknownObject(Object v, String name, TypedXmlSerializer out)
-                 throws XmlPullParserException, IOException;
+        void writeUnknownObject(Object v, String name, TypedXmlSerializer out)
+                throws XmlPullParserException, IOException;
     }
 
     /** @hide */
     public interface ReadMapCallback {
         /**
-         * Called from readThisMapXml when a START_TAG is not recognized. The input stream
-         * is positioned within the start tag so that attributes can be read using in.getAttribute.
+         * Called from readThisMapXml when a START_TAG is not recognized. The input stream is
+         * positioned within the start tag so that attributes can be read using in.getAttribute.
          *
          * @param in the XML input stream
          * @param tag the START_TAG that was not recognized.
@@ -1969,7 +1852,7 @@ public class XmlUtils {
          * @throws IOException on XmlPullParser serialization errors.
          * @hide
          */
-        public Object readThisUnknownObjectXml(TypedXmlPullParser in, String tag)
+        Object readThisUnknownObjectXml(TypedXmlPullParser in, String tag)
                 throws XmlPullParserException, IOException;
     }
 }

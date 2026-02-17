@@ -196,6 +196,7 @@ java_library {
         "ravenwood-annotations-lib",
         "app-compat-annotations",
         "framework-annotations-lib",
+        "error_prone_annotations",
         "androidx.annotation_annotation",
     ],
     static_libs: [
