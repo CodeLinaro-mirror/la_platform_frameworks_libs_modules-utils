@@ -27,7 +27,6 @@ android_test {
     srcs: [
         "com/android/internal/util/*.java",
         "com/android/modules/utils/*.java",
-        ":xml-utils-shared-srcs",
     ],
 
     static_libs: [

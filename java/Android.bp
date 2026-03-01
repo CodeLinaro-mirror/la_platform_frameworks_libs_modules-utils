@@ -177,6 +177,15 @@ filegroup {
     ],
 }
 
+filegroup {
+    name: "modules-utils-xml-shared-srcs",
+    visibility: ["//visibility:public"],
+    srcs: [
+        "android/util/Xml.java",
+        "android/util/XmlPullAttributes.java",
+    ],
+}
+
 java_library {
     name: "modules-utils-xml",
     defaults: ["modules-utils-defaults"],
@@ -189,6 +198,7 @@ java_library {
         "com/android/internal/util/XmlPullParserWrapper.java",
         "com/android/internal/util/XmlSerializerWrapper.java",
         "com/android/internal/util/XmlUtils.java",
+        ":modules-utils-xml-shared-srcs",
         ":xml-utils-shared-srcs",
     ],
     libs: [
