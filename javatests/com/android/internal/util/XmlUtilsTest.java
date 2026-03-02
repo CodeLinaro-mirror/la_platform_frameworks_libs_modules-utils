@@ -56,14 +56,14 @@ public class XmlUtilsTest {
         byte[] testByteArray = {0x1, 0xa, 0xb, 0x9, 0x34, (byte) 0xaa, (byte) 0xba, (byte) 0x99};
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream(1024);
-        TypedXmlSerializer serializer = Xml.newFastSerializer();
+        TypedXmlSerializer serializer = XmlUtils.makeTyped(Xml.newSerializer());
         serializer.setOutput(baos, StandardCharsets.UTF_8.name());
         serializer.startDocument(null, true);
         XmlUtils.writeValueXml(testByteArray, "testByteArray", serializer);
         serializer.endDocument();
 
         InputStream bais = new ByteArrayInputStream(baos.toByteArray());
-        TypedXmlPullParser pullParser = Xml.newFastPullParser();
+        TypedXmlPullParser pullParser = XmlUtils.makeTyped(Xml.newPullParser());
         pullParser.setInput(bais, StandardCharsets.UTF_8.name());
         String[] name = new String[1];
         byte[] testByteArrayDeserialized = (byte[]) XmlUtils.readValueXml(pullParser, name);
