@@ -66,6 +66,9 @@ inline bool IsAtLeastV() {
 // Checks if the device is running on release version of Android B or newer.
 inline bool IsAtLeastB() { return android_get_device_api_level() >= 36; }
 
+// Checks if the device is running on release version of Android C or newer.
+inline bool IsAtLeastC() { return android_get_device_api_level() >= 37; }
+
 } // namespace sdklevel
 } // namespace modules
 } // namespace android

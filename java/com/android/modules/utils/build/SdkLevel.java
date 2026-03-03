@@ -77,6 +77,12 @@ public final class SdkLevel {
         return SDK_INT >= 36;
     }
 
+    /** Checks if the device is running on a release version of Android CinnamonBun or newer */
+    @ChecksSdkIntAtLeast(api = 37 /* BUILD_VERSION_CODES.CINNAMON_BUN */)
+    public static boolean isAtLeastC() {
+        return SDK_INT >= 37;
+    }
+
     private static boolean isAtLeastPreReleaseCodename(@NonNull String codename) {
         // Special case "REL", which means the build is not a pre-release build.
         if ("REL".equals(CODENAME)) {
