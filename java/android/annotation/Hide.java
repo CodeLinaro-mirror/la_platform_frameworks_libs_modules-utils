@@ -27,7 +27,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@SuppressWarnings("InvalidHideDocTag") // On purpose @hide for Javadoc only
 /**
  * Indicates that an API is hidden by default, in a similar fashion to the
  * <pre>@hide</pre> javadoc tag.
@@ -36,6 +35,7 @@ import java.lang.annotation.Target;
  * the flag {@code --hide-annotation android.annotation.Hide} but the build
  * does that automatically for `droidstubs` and `java_sdk_library` modules.
  */
+@SuppressWarnings("InvalidHideDocTag") // On purpose @hide for Javadoc only
 @Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
 @Retention(RetentionPolicy.SOURCE)
