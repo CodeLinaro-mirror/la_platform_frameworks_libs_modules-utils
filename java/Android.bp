@@ -176,3 +176,41 @@ filegroup {
         "//frameworks/base/core/java",
     ],
 }
+
+filegroup {
+    name: "modules-utils-xml-shared-srcs",
+    visibility: ["//visibility:public"],
+    srcs: [
+        "android/util/Xml.java",
+        "android/util/XmlPullAttributes.java",
+    ],
+}
+
+java_library {
+    name: "modules-utils-xml",
+    defaults: ["modules-utils-defaults"],
+    min_sdk_version: "31",
+    srcs: [
+        "com/android/internal/util/ArtBinaryXmlPullParser.java",
+        "com/android/internal/util/ArtBinaryXmlSerializer.java",
+        "com/android/internal/util/ArtFastDataInput.java",
+        "com/android/internal/util/ArtFastDataOutput.java",
+        "com/android/internal/util/XmlPullParserWrapper.java",
+        "com/android/internal/util/XmlSerializerWrapper.java",
+        "com/android/internal/util/XmlUtils.java",
+        ":modules-utils-xml-shared-srcs",
+        ":xml-utils-shared-srcs",
+    ],
+    libs: [
+        "unsupportedappusage",
+        "ravenwood-annotations-lib",
+        "app-compat-annotations",
+        "framework-annotations-lib",
+        "error_prone_annotations",
+        "androidx.annotation_annotation",
+    ],
+    static_libs: [
+        "modules-utils-binary-xml",
+        "modules-utils-fastxmlserializer",
+    ],
+}
