@@ -36,9 +36,11 @@ android_test {
         "modules-utils-bytesmatcher",
         "modules-utils-handlerexecutor",
         "modules-utils-list-slice",
+        "modules-utils-preconditions",
         "modules-utils-shell-command-handler",
         "modules-utils-statemachine",
         "modules-utils-xml",
+        "truth",
     ],
 
     libs: [
