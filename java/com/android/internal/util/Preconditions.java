@@ -86,6 +86,22 @@ public class Preconditions {
     }
 
     /**
+     * Similar to {@link #checkArgument(boolean, String, Object...)}, but optimized for messages
+     * with just one argument.
+     *
+     * <p>It avoids the {@code Object[]} allocation in the caller when the condition is true.
+     */
+    @FormatMethod
+    public static void checkArgument(
+            final boolean expression,
+            final @FormatString @CompileTimeConstant String messageTemplate,
+            final Object arg1) {
+        if (!expression) {
+            illegalArgumentException(messageTemplate, arg1);
+        }
+    }
+
+    /**
      * Ensures that an string reference passed as a parameter to the calling method is not empty.
      *
      * @param string an string reference
