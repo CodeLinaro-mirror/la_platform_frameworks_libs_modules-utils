@@ -40,6 +40,9 @@ public @interface Dimension {
     @Unit
     int unit() default PX;
 
+    /**
+     * @hide Explicitly hide this to work around bug/300211291 in Metalava
+     */
     int DP = 0;
     int PX = 1;
     int SP = 2;
