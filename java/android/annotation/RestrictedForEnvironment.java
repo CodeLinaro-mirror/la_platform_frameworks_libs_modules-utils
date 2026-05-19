@@ -59,8 +59,6 @@ public @interface RestrictedForEnvironment {
 
     /**
      * See {@link android.app.sdksandbox.SdkSandboxManager}
-     *
-     * @hide Explicitly hide this to work around bug/300211291 in Metalava
      */
     String ENVIRONMENT_SDK_RUNTIME = "SDK Runtime";
 
