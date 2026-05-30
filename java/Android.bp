@@ -158,6 +158,7 @@ filegroup {
         "android/annotation/ChecksSdkIntAtLeast.java",
         "android/annotation/Discouraged.java",
         "android/annotation/FlaggedApi.java",
+        "android/annotation/Hide.java",
         "android/annotation/IntDef.java",
         "android/annotation/RequiresFlag.java",
         "android/annotation/SystemApi.java",
