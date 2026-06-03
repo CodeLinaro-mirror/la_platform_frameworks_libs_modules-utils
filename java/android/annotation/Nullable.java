@@ -37,8 +37,8 @@ import java.lang.annotation.Target;
  *
  * @paramDoc This value may be {@code null}.
  * @returnDoc This value may be {@code null}.
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface Nullable {

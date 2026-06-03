@@ -34,9 +34,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *      ...
  *  }
  * </code></pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,PARAMETER,FIELD,LOCAL_VARIABLE})
 public @interface FloatRange {

@@ -20,6 +20,8 @@ import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -31,9 +33,8 @@ import java.lang.annotation.Target;
  * For methods that need to be replaced or redirected, explicitly annotate them with
  * {@link RavenwoodReplace} or {@link RavenwoodRedirect} respectively.
  * To opt-out a method from Ravenwood, annotate it explicitly with {@link RavenwoodThrow}.
- *
- * @hide
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeepWholeClass {

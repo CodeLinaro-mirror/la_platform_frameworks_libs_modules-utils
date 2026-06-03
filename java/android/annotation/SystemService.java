@@ -26,9 +26,8 @@ import java.lang.annotation.Target;
  * Description of a system service available through
  * {@link android.content.Context#getSystemService(Class)}. This is used to auto-generate
  * documentation explaining how to obtain a reference to the service.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target(TYPE)
 public @interface SystemService {

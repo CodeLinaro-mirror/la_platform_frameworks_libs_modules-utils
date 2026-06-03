@@ -16,6 +16,7 @@
 package com.android.modules.utils;
 
 import android.annotation.CheckResult;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.UserIdInt;
@@ -57,8 +58,8 @@ import java.util.function.Function;
  * Use {@link ServiceConnector.Impl} to construct an instance.
  *
  * @param <I> the type of the {@link IInterface ipc interface} for the remote service
- * @hide
  */
+@Hide
 public interface ServiceConnector<I extends IInterface> {
 
     /**

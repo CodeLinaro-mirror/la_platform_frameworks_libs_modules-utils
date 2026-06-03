@@ -48,9 +48,8 @@ import java.lang.annotation.Target;
  *         }
  *     }
  * </pre></code>
- *
- * @hide
  */
+@Hide
 @Target({TYPE, METHOD, CONSTRUCTOR, FIELD, ANNOTATION_TYPE})
 @Retention(RetentionPolicy.CLASS)
 public @interface RequiresFlag {

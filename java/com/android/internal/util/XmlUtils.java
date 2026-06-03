@@ -16,6 +16,7 @@
 
 package com.android.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.graphics.Bitmap;
@@ -430,12 +431,12 @@ public class XmlUtils {
      * @param name Name attribute to include with this list's tag, or null for none.
      * @param out XmlSerializer to write the map into.
      * @param callback Method to call when an Object type is not recognized.
-     * @hide
      * @see #writeMapXml(Map, OutputStream)
      * @see #writeListXml
      * @see #writeValueXml
      * @see #readMapXml
      */
+    @Hide
     public static final void writeMapXml(
             Map val, String name, TypedXmlSerializer out, WriteMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
@@ -463,12 +464,12 @@ public class XmlUtils {
      *
      * @param val The map to be flattened.
      * @param out XmlSerializer to write the map into.
-     * @hide
      * @see #writeMapXml(Map, OutputStream)
      * @see #writeListXml
      * @see #writeValueXml
      * @see #readMapXml
      */
+    @Hide
     public static final void writeMapXml(Map val, TypedXmlSerializer out, WriteMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
         if (val == null) {
@@ -965,9 +966,9 @@ public class XmlUtils {
      * @param endTag Name of the tag that will end the map, usually "map".
      * @param name An array of one string, used to return the name attribute of the map's tag.
      * @return The newly generated map.
-     * @hide
      * @see #readMapXml
      */
+    @Hide
     public static final Map<String, ?> readThisMapXml(
             TypedXmlPullParser parser, String endTag, String[] name, ReadMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
@@ -993,9 +994,8 @@ public class XmlUtils {
 
     /**
      * Like {@link #readThisMapXml}, but returns an ArrayMap instead of HashMap.
-     *
-     * @hide
      */
+    @Hide
     public static final ArrayMap<String, ?> readThisArrayMapXml(
             TypedXmlPullParser parser, String endTag, String[] name, ReadMapCallback callback)
             throws XmlPullParserException, java.io.IOException {
@@ -1100,9 +1100,9 @@ public class XmlUtils {
      * @param endTag Name of the tag that will end the set, usually "set".
      * @param name An array of one string, used to return the name attribute of the set's tag.
      * @return The newly generated set.
-     * @hide
      * @see #readSetXml
      */
+    @Hide
     private static final Set readThisSetXml(
             TypedXmlPullParser parser,
             String endTag,
@@ -1820,6 +1820,7 @@ public class XmlUtils {
 
     /** @hide */
     public interface WriteMapCallback {
+
         /**
          * Called from writeMapXml when an Object type is not recognized. The implementer must write
          * out the entire element including start and end tags.
@@ -1830,14 +1831,15 @@ public class XmlUtils {
          * @param out The XML output stream.
          * @throws XmlPullParserException on unrecognized Object type.
          * @throws IOException on XmlSerializer serialization errors.
-         * @hide
          */
+        @Hide
         void writeUnknownObject(Object v, String name, TypedXmlSerializer out)
                 throws XmlPullParserException, IOException;
     }
 
     /** @hide */
     public interface ReadMapCallback {
+
         /**
          * Called from readThisMapXml when a START_TAG is not recognized. The input stream is
          * positioned within the start tag so that attributes can be read using in.getAttribute.
@@ -1847,8 +1849,8 @@ public class XmlUtils {
          * @return the Object parsed from the stream which will be put into the map.
          * @throws XmlPullParserException if the START_TAG is not recognized.
          * @throws IOException on XmlPullParser serialization errors.
-         * @hide
          */
+        @Hide
         Object readThisUnknownObjectXml(TypedXmlPullParser in, String tag)
                 throws XmlPullParserException, IOException;
     }

@@ -35,9 +35,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *      ...
  *  }
  * }</pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({PARAMETER,LOCAL_VARIABLE,METHOD,FIELD})
 public @interface Size {

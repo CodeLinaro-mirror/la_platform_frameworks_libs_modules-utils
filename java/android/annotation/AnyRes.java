@@ -29,9 +29,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * to be a resource reference of any type. If the specific type is known, use
  * one of the more specific annotations instead, such as {@link StringRes} or
  * {@link DrawableRes}.
- *
- * @hide
  */
+@Hide
 @Documented
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})

@@ -40,9 +40,8 @@ import java.lang.annotation.Target;
  *          {@literal @}PermissionGrantState int grantState) {
  *      throwIfParentInstance("setPermissionGrantState");
  * }</pre>
- *
- * @hide
  */
+@Hide
 
 @Retention(SOURCE)
 @Target(METHOD)

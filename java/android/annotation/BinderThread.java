@@ -34,9 +34,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *  &#64;BinderThread
  *  public BeamShareData createBeamShareData() { ... }
  * </code></pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,CONSTRUCTOR,TYPE,PARAMETER})
 public @interface BinderThread {

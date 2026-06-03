@@ -16,16 +16,17 @@
 
 package com.android.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.SuppressLint;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Build;
 import android.os.Message;
 
 /**
- * @hide
  *
  * The class for implementing states in a StateMachine
  */
+@Hide
 @SuppressLint("AndroidFrameworkRequiresPermission")
 public class State implements IState {
 

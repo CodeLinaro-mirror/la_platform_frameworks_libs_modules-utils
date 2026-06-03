@@ -20,14 +20,15 @@ import static android.os.Build.VERSION.CODENAME;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.CUR_DEVELOPMENT;
 
+import android.annotation.Hide;
+
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 
 /**
  * Utility class to check SDK level on a device.
- *
- * @hide
  */
+@Hide
 public final class SdkLevel {
 
     private SdkLevel() {

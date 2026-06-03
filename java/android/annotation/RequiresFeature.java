@@ -27,9 +27,8 @@ import java.lang.annotation.Target;
 /**
  * Denotes that the annotated element requires one or more device features. This
  * is used to auto-generate documentation.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({TYPE,FIELD,METHOD,CONSTRUCTOR})
 public @interface RequiresFeature {

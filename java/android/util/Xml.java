@@ -16,6 +16,7 @@
 
 package android.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.SystemProperties;
@@ -73,9 +74,8 @@ public class Xml {
     /**
      * Feature flag: when set, {@link #resolveSerializer(OutputStream)} will
      * emit binary XML by default.
-     *
-     * @hide
      */
+    @Hide
     public static final boolean ENABLE_BINARY_DEFAULT = shouldEnableBinaryDefault();
 
     @android.ravenwood.annotation.RavenwoodReplace
@@ -90,9 +90,8 @@ public class Xml {
     /**
      * Feature flag: when set, {@link #resolvePullParser(InputStream)}} will attempt to sniff
      * using {@code pread} optimization.
-     *
-     * @hide
      */
+    @Hide
     public static final boolean ENABLE_RESOLVE_OPTIMIZATIONS = shouldEnableResolveOptimizations();
 
     @android.ravenwood.annotation.RavenwoodReplace
@@ -176,9 +175,8 @@ public class Xml {
      * <p>
      * In particular, the returned parser does not support namespaces, prefixes,
      * properties, or options.
-     *
-     * @hide
      */
+    @Hide
     @SuppressWarnings("AndroidFrameworkEfficientXml")
     public static @NonNull TypedXmlPullParser newFastPullParser() {
         return XmlUtils.makeTyped(newPullParser());
@@ -189,9 +187,8 @@ public class Xml {
      * custom binary wire protocol which benchmarking has shown to be 8.5x
      * faster than {@code Xml.newFastPullParser()} for a typical
      * {@code packages.xml}.
-     *
-     * @hide
      */
+    @Hide
     @android.ravenwood.annotation.RavenwoodReplace
     public static @NonNull TypedXmlPullParser newBinaryPullParser() {
         return new ArtBinaryXmlPullParser();
@@ -214,9 +211,8 @@ public class Xml {
      * To ensure that both formats are detected and transparently handled
      * correctly, you must shift to using both {@link #resolveSerializer} and
      * {@link #resolvePullParser}.
-     *
-     * @hide
      */
+    @Hide
     public static @NonNull TypedXmlPullParser resolvePullParser(@NonNull InputStream in)
             throws IOException {
         final byte[] magic = new byte[4];
@@ -262,9 +258,8 @@ public class Xml {
      * <p>
      * In particular, the returned parser does not support namespaces, prefixes,
      * properties, or options.
-     *
-     * @hide
      */
+    @Hide
     @SuppressWarnings("AndroidFrameworkEfficientXml")
     public static @NonNull TypedXmlSerializer newFastSerializer() {
         return XmlUtils.makeTyped(new FastXmlSerializer());
@@ -275,9 +270,8 @@ public class Xml {
      * custom binary wire protocol which benchmarking has shown to be 4.4x
      * faster and use 2.8x less disk space than {@code Xml.newFastSerializer()}
      * for a typical {@code packages.xml}.
-     *
-     * @hide
      */
+    @Hide
     @android.ravenwood.annotation.RavenwoodReplace
     public static @NonNull TypedXmlSerializer newBinarySerializer() {
         return new ArtBinaryXmlSerializer();
@@ -300,9 +294,8 @@ public class Xml {
      * To ensure that both formats are detected and transparently handled
      * correctly, you must shift to using both {@link #resolveSerializer} and
      * {@link #resolvePullParser}.
-     *
-     * @hide
      */
+    @Hide
     @android.ravenwood.annotation.RavenwoodReplace
     public static @NonNull TypedXmlSerializer resolveSerializer(@NonNull OutputStream out)
             throws IOException {
@@ -331,9 +324,8 @@ public class Xml {
      * Implemented by reading all events from the given {@link XmlPullParser}
      * and writing them directly to the given {@link XmlSerializer}. This can be
      * useful for transparently converting between underlying wire protocols.
-     *
-     * @hide
      */
+    @Hide
     public static void copy(@NonNull XmlPullParser in, @NonNull XmlSerializer out)
             throws XmlPullParserException, IOException {
         // Some parsers may have already consumed the event that starts the

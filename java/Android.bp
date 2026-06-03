@@ -87,6 +87,40 @@ java_library {
 }
 
 java_library {
+    name: "hide-annotation-lib",
+    srcs: [
+        "android/annotation/Hide.java",
+    ],
+    sdk_version: "core_current",
+    host_supported: true,
+    visibility: [
+        "//visibility:public",
+    ],
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+}
+
+java_library {
+    name: "hide-annotation-lib-sdk-none",
+    srcs: [
+        "android/annotation/Hide.java",
+    ],
+    sdk_version: "none",
+    system_modules: "core-all-system-modules",
+    patch_module: "java.base",
+    host_supported: true,
+    visibility: [
+        "//visibility:public",
+    ],
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+}
+
+java_library {
     name: "checks-sdk-int-at-least-annotation",
     srcs: [
         "android/annotation/ChecksSdkIntAtLeast.java",
@@ -99,6 +133,10 @@ java_library {
     apex_available: [
         "//apex_available:anyapex",
         "//apex_available:platform",
+    ],
+    libs: [
+        // Needed for android.annotation.Hide
+        "hide-annotation-lib",
     ],
 }
 
@@ -117,6 +155,10 @@ java_library {
     apex_available: [
         "//apex_available:anyapex",
         "//apex_available:platform",
+    ],
+    libs: [
+        // Needed for android.annotation.Hide
+        "hide-annotation-lib-sdk-none",
     ],
 }
 
@@ -148,6 +190,10 @@ java_library {
     host_supported: true,
     visibility: [
         "//visibility:public",
+    ],
+    libs: [
+        // Needed for android.annotation.Hide
+        "hide-annotation-lib",
     ],
 }
 

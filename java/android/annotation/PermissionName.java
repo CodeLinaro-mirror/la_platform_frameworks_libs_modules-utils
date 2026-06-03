@@ -27,9 +27,8 @@ import java.lang.annotation.Target;
 
 /**
  * Denotes that the annotated {@link String} represents a permission name.
- *
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({PARAMETER, METHOD, LOCAL_VARIABLE, FIELD})
 public @interface PermissionName {}

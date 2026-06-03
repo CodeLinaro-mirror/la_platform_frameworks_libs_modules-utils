@@ -17,6 +17,8 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -29,9 +31,8 @@ import java.lang.annotation.Target;
  * method in the class specified by the value of this annotation.
  *
  * @see RavenwoodRedirect
- *
- * @hide
  */
+@Hide
 @Target({TYPE})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodRedirectionClass {

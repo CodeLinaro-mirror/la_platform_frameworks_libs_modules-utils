@@ -59,9 +59,8 @@ import java.lang.annotation.Target;
  *         Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP;
  *
  * </code></pre>
- *
- * @hide
  */
+@Hide
 @Documented
 @Retention(CLASS)
 @Target({METHOD, FIELD})

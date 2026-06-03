@@ -18,6 +18,8 @@ package android.ravenwood.annotation;
 import static java.lang.annotation.ElementType.CONSTRUCTOR;
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -31,9 +33,8 @@ import java.lang.annotation.Target;
  * on Ravenwood.
  *
  * TODO: Make it work class-wide too.
- *
- * @hide
  */
+@Hide
 @Target({METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodThrow {

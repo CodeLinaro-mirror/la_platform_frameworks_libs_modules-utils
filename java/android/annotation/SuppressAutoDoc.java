@@ -30,9 +30,8 @@ import java.lang.annotation.Target;
 /**
  * Denotes that any automatically generated documentation should be suppressed
  * for the annotated method, parameter, or field.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({TYPE, FIELD, METHOD, PARAMETER, CONSTRUCTOR, LOCAL_VARIABLE})
 public @interface SuppressAutoDoc {

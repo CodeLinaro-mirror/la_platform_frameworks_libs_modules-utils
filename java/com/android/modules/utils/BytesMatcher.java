@@ -16,6 +16,7 @@
 
 package com.android.modules.utils;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.text.TextUtils;
@@ -36,9 +37,8 @@ import java.util.function.Predicate;
  * <p>
  * Matchers can contain rules of varying lengths, and tested values will only be
  * matched against rules of the exact same length.
- *
- * @hide
  */
+@Hide
 public class BytesMatcher implements Predicate<byte[]> {
     private static final String TAG = "BytesMatcher";
 

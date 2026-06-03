@@ -34,9 +34,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *  s.trim(); // this is probably an error
  *  s = s.trim(); // ok
  * }</pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD})
 public @interface CheckResult {

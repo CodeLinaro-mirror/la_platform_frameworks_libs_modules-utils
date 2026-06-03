@@ -17,6 +17,8 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -27,9 +29,8 @@ import java.lang.annotation.Target;
  * Implementation included in the annotated method will be removed on Ravenwood, making it
  * effectively a no-op. If the method returns a value, the value that is returned will be the
  * "default" value for the type, meaning 0 for primitives types, and null for reference types.
- *
- * @hide
  */
+@Hide
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodIgnore {

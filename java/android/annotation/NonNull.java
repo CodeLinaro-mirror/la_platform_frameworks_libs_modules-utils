@@ -30,8 +30,8 @@ import java.lang.annotation.Target;
  *
  * @paramDoc This value cannot be {@code null}.
  * @returnDoc This value cannot be {@code null}.
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface NonNull {

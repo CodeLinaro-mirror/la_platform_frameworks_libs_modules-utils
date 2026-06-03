@@ -30,8 +30,8 @@ import java.util.concurrent.Executor;
  *           application, you can use
  *           {@link android.content.Context#getMainExecutor() Context.getMainExecutor()}.
  *           Otherwise, provide an {@link Executor} that dispatches to an appropriate thread.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target(PARAMETER)
 public @interface CallbackExecutor {

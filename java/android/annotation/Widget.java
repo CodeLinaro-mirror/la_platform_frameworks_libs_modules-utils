@@ -29,8 +29,8 @@ import java.lang.annotation.RetentionPolicy;
  * <li>The widget is not in the package <code>android.widget</code></li>
  * <li>The widget extends <code>android.view.ViewGroup</code></li>
  * </ul>
- * @hide
  */
+@Hide
 @Target({ ElementType.TYPE })
 @Retention(RetentionPolicy.SOURCE)
 public @interface Widget {

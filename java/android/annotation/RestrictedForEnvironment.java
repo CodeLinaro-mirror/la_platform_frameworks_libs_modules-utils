@@ -37,9 +37,8 @@ import java.lang.annotation.Target;
  * <li>Linters will consume these annotation to show warning to developers on their IDE.</li>
  * <li>Tests will consume these annotation to verify restricted APIs have been annotated.</li>
  * </ul>
- *
- * @hide
  */
+@Hide
 @Target({TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Repeatable(RestrictedForEnvironment.Container.class)
@@ -64,9 +63,8 @@ public @interface RestrictedForEnvironment {
 
     /**
      * All possible environments supported by this annotation.
-     *
-     * @hide
      */
+    @Hide
     @StringDef(prefix = "ENVIRONMENT_", value = {
             ENVIRONMENT_SDK_RUNTIME
     })

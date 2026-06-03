@@ -37,8 +37,8 @@ import java.lang.annotation.Target;
  * @see android.content.Context#getDisplay()
  * @see android.content.Context#getSystemService(String)
  * @see android.content.Context#getSystemService(Class)
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({TYPE, METHOD, PARAMETER, FIELD})
 public @interface NonUiContext {

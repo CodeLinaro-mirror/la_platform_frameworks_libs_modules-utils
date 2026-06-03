@@ -19,6 +19,8 @@ import static java.lang.annotation.ElementType.CONSTRUCTOR;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -29,9 +31,8 @@ import java.lang.annotation.Target;
  * <p>
  * Implementation included in the annotated method will not be processed and
  * will be kept as-is on Ravenwood, just like it does on a real device.
- *
- * @hide
  */
+@Hide
 @Target({FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeep {

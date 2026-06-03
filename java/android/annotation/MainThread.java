@@ -39,8 +39,8 @@ import java.lang.annotation.Target;
  * </pre>
  *
  * @memberDoc This method must be called from the main thread of your app.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,CONSTRUCTOR,TYPE,PARAMETER})
 public @interface MainThread {

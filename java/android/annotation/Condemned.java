@@ -35,9 +35,8 @@ import java.lang.annotation.Target;
  * This is a stronger version of &#64;Deprecated, and it's typically used to
  * mark APIs that only existed temporarily in a preview SDK, and which only
  * continue to exist temporarily to support binary compatibility.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target(value={CONSTRUCTOR, FIELD, LOCAL_VARIABLE, METHOD, PACKAGE, PARAMETER, TYPE})
 public @interface Condemned {

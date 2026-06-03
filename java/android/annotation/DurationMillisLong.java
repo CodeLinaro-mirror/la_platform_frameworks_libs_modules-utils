@@ -28,8 +28,8 @@ import java.lang.annotation.Target;
  * @memberDoc Value is a non-negative duration in milliseconds.
  * @paramDoc Value is a non-negative duration in milliseconds.
  * @returnDoc Value is a non-negative duration in milliseconds.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface DurationMillisLong {

@@ -17,6 +17,7 @@
 package com.android.modules.utils;
 
 import android.annotation.CallSuper;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Handler;
@@ -67,8 +68,8 @@ import java.util.function.Supplier;
  * effectively parcelable, i.e. is supported by {@link Parcel#readValue}/{@link Parcel#writeValue}.
  *
  * @param <T> see {@link CompletableFuture}
- * @hide
  */
+@Hide
 public class AndroidFuture<T> extends CompletableFuture<T> implements Parcelable {
 
     private static final boolean DEBUG = false;

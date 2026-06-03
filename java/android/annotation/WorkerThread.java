@@ -40,8 +40,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *
  * @memberDoc This method may take several seconds to complete, so it should
  *            only be called from a worker thread.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,CONSTRUCTOR,TYPE,PARAMETER})
 public @interface WorkerThread {

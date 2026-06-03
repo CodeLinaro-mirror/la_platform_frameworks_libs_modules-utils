@@ -17,6 +17,8 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -28,9 +30,8 @@ import java.lang.annotation.Target;
  * is not kept by default.
  * This annotation can be used to opt-in the static initializer of such a class.
  * Note: without the static initializer, static fields of the class will not be initialized!
- *
- * @hide
  */
+@Hide
 @Target(TYPE)
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeepStaticInitializer {

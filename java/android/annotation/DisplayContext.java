@@ -46,8 +46,8 @@ import java.lang.annotation.Target;
  * @see android.content.Context#createDisplayContext(Display)
  * @see android.content.Context#createWindowContext(int, Bundle)
  * @see UiContext
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({TYPE, METHOD, PARAMETER, FIELD})
 public @interface DisplayContext {

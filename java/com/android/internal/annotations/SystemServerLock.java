@@ -21,6 +21,8 @@ import static java.lang.annotation.ElementType.LOCAL_VARIABLE;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -28,9 +30,8 @@ import java.lang.annotation.Target;
  * Denotes a lock that is used within the system server. To prevent deadlocks,
  * any code that acquires multiple locks annotated with {@code @SystemServerLock}
  * must acquire them in strictly increasing order according to {@link #value()}.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({FIELD, LOCAL_VARIABLE, METHOD})
 public @interface SystemServerLock {

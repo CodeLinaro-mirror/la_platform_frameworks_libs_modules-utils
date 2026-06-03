@@ -39,9 +39,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * @see android.util.Half
  * @see android.util.Half#toHalf(float)
  * @see android.util.Half#toFloat(short)
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({PARAMETER, METHOD, LOCAL_VARIABLE, FIELD})
 public @interface HalfFloat {
