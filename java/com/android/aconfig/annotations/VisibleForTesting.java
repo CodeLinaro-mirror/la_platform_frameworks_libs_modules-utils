@@ -18,6 +18,8 @@ package com.android.aconfig.annotations;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -30,6 +32,7 @@ import java.lang.annotation.Target;
  * visibility should have been if it had not been made public or package-private for testing.
  * The default is to consider the element private.
  */
+@Hide
 @Retention(RetentionPolicy.CLASS)
 @Target({METHOD})
 public @interface VisibleForTesting {

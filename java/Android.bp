@@ -75,6 +75,10 @@ java_library {
     srcs: [
         "com/android/aconfig/annotations/*.java",
     ],
+    libs: [
+        // Needed for android.annotation.Hide
+        "hide-annotation-lib",
+    ],
     sdk_version: "core_current",
     host_supported: true,
     optimize: {
@@ -169,6 +173,10 @@ java_library {
     name: "aconfig-annotations-lib-sdk-none",
     srcs: [
         "com/android/aconfig/annotations/*.java",
+    ],
+    libs: [
+        // Needed for android.annotation.Hide
+        "hide-annotation-lib-sdk-none",
     ],
     sdk_version: "none",
     system_modules: "core-all-system-modules",
