@@ -156,7 +156,7 @@ public class Xml {
         }
     }
 
-    /** @hide */
+    @Hide
     public static XmlPullParser newPullParser$ravenwood() {
         try {
             // Prebuilt kxml2-android does not support FEATURE_PROCESS_DOCDECL, so omit here;
@@ -194,7 +194,7 @@ public class Xml {
         return new ArtBinaryXmlPullParser();
     }
 
-    /** @hide */
+    @Hide
     public static TypedXmlPullParser newBinaryPullParser$ravenwood() {
         // TODO: remove once we're linking against libcore
         return new BinaryXmlPullParser();
@@ -277,7 +277,7 @@ public class Xml {
         return new ArtBinaryXmlSerializer();
     }
 
-    /** @hide */
+    @Hide
     public static @NonNull TypedXmlSerializer newBinarySerializer$ravenwood() {
         // TODO: remove once we're linking against libcore
         return new BinaryXmlSerializer();
@@ -309,7 +309,7 @@ public class Xml {
         return xml;
     }
 
-    /** @hide */
+    @Hide
     public static @NonNull TypedXmlSerializer resolveSerializer$ravenwood(@NonNull OutputStream out)
             throws IOException {
         // TODO: remove once we're linking against libcore
