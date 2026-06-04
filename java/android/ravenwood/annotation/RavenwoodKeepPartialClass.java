@@ -22,15 +22,13 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated class is partially supported on Ravenwood.
- * <p>
- * Methods in this class are not supported on Ravenwood by default.
- * Each method must explicitly opt-in to be supported on Ravenwood by annotating it with either
- * {@link RavenwoodKeep}, {@link RavenwoodReplace}, or {@link RavenwoodRedirect}.
+ * Marks a class where only specific members annotated with {@link RavenwoodKeep} are preserved.
  *
- * @see RavenwoodKeepWholeClass
- * @see RavenwoodKeepStaticInitializer
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target(ElementType.TYPE)

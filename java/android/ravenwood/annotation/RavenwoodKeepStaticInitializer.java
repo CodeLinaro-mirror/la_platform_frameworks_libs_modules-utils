@@ -23,13 +23,14 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the static initializer of the annotated class should be kept on Ravenwood.
- * <p>
- * When a class is annotated with {@link RavenwoodKeepPartialClass}, its static initializer
- * is not kept by default.
- * This annotation can be used to opt-in the static initializer of such a class.
- * Note: without the static initializer, static fields of the class will not be initialized!
+ * Used with {@link RavenwoodKeepPartialClass}; preserves the static initializer block of a class
+ * on Ravenwood.
+ *
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target(TYPE)

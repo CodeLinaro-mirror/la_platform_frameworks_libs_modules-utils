@@ -25,12 +25,14 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is supported on Ravenwood, and the implementation
- * is kept as-is.
- * <p>
- * Implementation included in the annotated method will not be processed and
- * will be kept as-is on Ravenwood, just like it does on a real device.
+ * Keeps a method, field, or constructor on Ravenwood as-is.
+ *
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target({FIELD, METHOD, CONSTRUCTOR})
