@@ -225,6 +225,7 @@ filegroup {
     visibility: [
         "//art",
         "//libcore",
+        "//external/icu/android_icu4j",
     ],
 }
 
