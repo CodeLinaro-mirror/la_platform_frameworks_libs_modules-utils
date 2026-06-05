@@ -24,15 +24,14 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is unsupported on Ravenwood, and calling it will throw
- * a runtime exception.
- * <p>
- * Implementation included in the annotated method will be removed on Ravenwood, and calling it
- * will throw a runtime exception with a message indicating that the method is unsupported
- * on Ravenwood.
+ * Forces a method or constructor to throw an exception on Ravenwood, even inside
+ * {@link RavenwoodKeepWholeClass}.
  *
- * TODO: Make it work class-wide too.
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target({METHOD, CONSTRUCTOR})

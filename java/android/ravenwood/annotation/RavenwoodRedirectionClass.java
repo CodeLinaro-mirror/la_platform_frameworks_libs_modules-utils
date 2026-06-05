@@ -23,14 +23,15 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Set a "redirection class" for the annotated class.
- * <p>
- * This annotation has to be used in conjunction with {@link RavenwoodRedirect}.
- * Each method annotated with {@link RavenwoodRedirect} will be redirected to the corresponding
- * method in the class specified by the value of this annotation.
+ * Specifies the class containing alternative implementations for redirected methods.
+ * Methods with {@link RavenwoodRedirect} will be subject to redirection. Other methods won't be
+ * affected.
  *
- * @see RavenwoodRedirect
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target({TYPE})

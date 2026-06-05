@@ -24,19 +24,13 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is supported on Ravenwood with a subclass in the ravenwood
- * runtime.
+ * Documents that a method is supported on Ravenwood, potentially by a subclass.
  *
- * For example, most of the {@link android.content.Context} class is supported via
- * the {@code RavenwoodContext} class in the ravenwood runtime.
- *
- * Note, this annotation is purely for documentation and for the dashboard.
- *
- * The annotations are validated by
- * {@code com.android.ravenwoodtest.coretest.RavenwoodSupportedAnnotationTest}.
- *
- * TODO: Make it work class-wide too.
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
 @Hide
 @Target({METHOD})
