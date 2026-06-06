@@ -27,9 +27,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 /**
  * Denotes that an integer parameter, field or method return value is expected
  * to be a layout resource reference (e.g. {@link android.R.layout#list_content}).
- *
- * {@hide}
  */
+@Hide
 @Documented
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})

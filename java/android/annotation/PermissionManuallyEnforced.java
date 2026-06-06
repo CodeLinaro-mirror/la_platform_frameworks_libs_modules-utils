@@ -39,8 +39,8 @@ import java.lang.annotation.Target;
  *
  * @see EnforcePermission
  * @see RequiresNoPermission
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({METHOD})
 public @interface PermissionManuallyEnforced {

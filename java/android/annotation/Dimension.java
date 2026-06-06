@@ -30,9 +30,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 /**
  * Denotes that a numeric parameter, field or method return value is expected
  * to represent a dimension.
- *
- * {@hide}
  */
+@Hide
 @Documented
 @Retention(SOURCE)
 @Target({METHOD,PARAMETER,FIELD,LOCAL_VARIABLE,ANNOTATION_TYPE})

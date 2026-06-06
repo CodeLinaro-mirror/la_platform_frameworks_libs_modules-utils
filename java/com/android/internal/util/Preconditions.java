@@ -102,11 +102,15 @@ public class Preconditions {
     /**
      * Ensures that an string reference passed as a parameter to the calling method is not empty.
      *
+     * If {@link #checkStringNotEmptyWithName(CharSequence, String)} is applicable, please use it
+     * instead.
+     *
      * @param string an string reference
      * @param errorMessage the exception message to use if the check fails; will be converted to a
      *     string using {@link String#valueOf(Object)}
      * @return the string reference that was validated
      * @throws IllegalArgumentException if {@code string} is empty
+     * @see #checkStringNotEmptyWithName(CharSequence, String)
      */
     public static @NonNull <T extends CharSequence> T checkStringNotEmpty(
             final T string, final @CompileTimeConstant Object errorMessage) {
@@ -212,6 +216,8 @@ public class Preconditions {
 
     /**
      * Ensures that an object reference passed as a parameter to the calling method is not null.
+     *
+     * If {@link #checkNotNullWithName(Object, String)} is applicable, please use it instead.
      *
      * @param reference an object reference
      * @param name the name of the object

@@ -17,19 +17,21 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is unsupported on Ravenwood, and calling it will be a no-op.
- * <p>
- * Implementation included in the annotated method will be removed on Ravenwood, making it
- * effectively a no-op. If the method returns a value, the value that is returned will be the
- * "default" value for the type, meaning 0 for primitives types, and null for reference types.
+ * Ignores a method's implementation, making it a no-op on Ravenwood.
  *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodIgnore {

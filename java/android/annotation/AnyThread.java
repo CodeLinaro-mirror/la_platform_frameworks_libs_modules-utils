@@ -43,8 +43,8 @@ import java.lang.annotation.Target;
  * </pre>
  *
  * @memberDoc This method is safe to call from any thread.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,CONSTRUCTOR,TYPE,PARAMETER})
 public @interface AnyThread {

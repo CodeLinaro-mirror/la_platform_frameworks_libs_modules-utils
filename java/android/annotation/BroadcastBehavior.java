@@ -23,9 +23,8 @@ import java.lang.annotation.Target;
 
 /**
  * Description of how the annotated broadcast action behaves.
- *
- * @hide
  */
+@Hide
 @Target({ ElementType.FIELD })
 @Retention(RetentionPolicy.SOURCE)
 public @interface BroadcastBehavior {

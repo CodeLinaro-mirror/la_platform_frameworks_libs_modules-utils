@@ -20,14 +20,15 @@ import static android.os.Build.VERSION.CODENAME;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.CUR_DEVELOPMENT;
 
+import android.annotation.Hide;
+
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 
 /**
  * Utility class to check SDK level on a device.
- *
- * @hide
  */
+@Hide
 public final class SdkLevel {
 
     private SdkLevel() {
@@ -75,6 +76,12 @@ public final class SdkLevel {
     @ChecksSdkIntAtLeast(api = 36 /* BUILD_VERSION_CODES.Baklava */)
     public static boolean isAtLeastB() {
         return SDK_INT >= 36;
+    }
+
+    /** Checks if the device is running on a release version of Android CinnamonBun or newer */
+    @ChecksSdkIntAtLeast(api = 37 /* BUILD_VERSION_CODES.CINNAMON_BUN */)
+    public static boolean isAtLeastC() {
+        return SDK_INT >= 37;
     }
 
     private static boolean isAtLeastPreReleaseCodename(@NonNull String codename) {

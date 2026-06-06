@@ -45,9 +45,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *      flag = true,
  *      value = {NAVIGATION_MODE_STANDARD, NAVIGATION_MODE_LIST, NAVIGATION_MODE_TABS})
  * </code></pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({ANNOTATION_TYPE})
 public @interface IntDef {

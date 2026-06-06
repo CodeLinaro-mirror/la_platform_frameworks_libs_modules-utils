@@ -18,6 +18,8 @@ package com.android.aconfig.annotations;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -34,6 +36,7 @@ import java.lang.annotation.Target;
  * </code></pre>
  * <p>
  */
+@Hide
 @Retention(RetentionPolicy.CLASS)
 @Target({METHOD})
 public @interface AssumeTrueForR8 {

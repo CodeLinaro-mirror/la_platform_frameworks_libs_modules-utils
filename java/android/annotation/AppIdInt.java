@@ -27,9 +27,8 @@ import java.lang.annotation.Target;
 /**
  * Denotes that the annotated element is a multi-user application ID. This is
  * <em>not</em> the same as a UID.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface AppIdInt {

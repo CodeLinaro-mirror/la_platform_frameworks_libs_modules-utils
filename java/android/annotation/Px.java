@@ -32,8 +32,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * @memberDoc The units of this value are pixels.
  * @paramDoc The units of this value are pixels.
  * @returnDoc The units of this value are pixels.
- * {@hide}
  */
+@Hide
 @Documented
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD, LOCAL_VARIABLE})

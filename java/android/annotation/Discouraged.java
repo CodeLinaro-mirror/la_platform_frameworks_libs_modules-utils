@@ -39,8 +39,8 @@ import java.lang.annotation.Target;
  *  }
  * </code></pre>
  * </p>
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({CONSTRUCTOR, FIELD, METHOD, PARAMETER, TYPE})
 public @interface Discouraged {

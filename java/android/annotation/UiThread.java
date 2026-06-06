@@ -41,8 +41,8 @@ import java.lang.annotation.Target;
  * @memberDoc This method must be called on the thread that originally created
  *            this UI element. This is typically the
  *            {@linkplain android.os.Looper#getMainLooper() main thread} of your app.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD,CONSTRUCTOR,TYPE,PARAMETER})
 public @interface UiThread {

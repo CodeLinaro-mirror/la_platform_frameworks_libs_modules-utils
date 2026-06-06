@@ -19,22 +19,39 @@ import static java.lang.annotation.ElementType.CONSTRUCTOR;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is supported on Ravenwood, and the implementation
- * is kept as-is.
- * <p>
- * Implementation included in the annotated method will not be processed and
- * will be kept as-is on Ravenwood, just like it does on a real device.
+ * Keeps a method, field, or constructor on Ravenwood as-is.
  *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeep {
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }

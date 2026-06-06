@@ -23,8 +23,8 @@ import java.lang.annotation.RetentionPolicy;
 
 /**
  * Indicates a constant field value should be exported to be used in the SDK tools.
- * @hide
  */
+@Hide
 @Target({ ElementType.FIELD })
 @Retention(RetentionPolicy.SOURCE)
 public @interface SdkConstant {

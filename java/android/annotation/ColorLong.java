@@ -39,9 +39,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * }</pre>
  *
  * @see android.graphics.Color
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({PARAMETER,METHOD,LOCAL_VARIABLE,FIELD})
 public @interface ColorLong {

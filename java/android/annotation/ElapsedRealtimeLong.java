@@ -31,8 +31,8 @@ import java.lang.annotation.Target;
  *           {@link android.os.SystemClock#elapsedRealtime()} time base.
  * @returnDoc Value is a non-negative timestamp in the
  *            {@link android.os.SystemClock#elapsedRealtime()} time base.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface ElapsedRealtimeLong {

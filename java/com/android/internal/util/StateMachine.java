@@ -16,6 +16,7 @@
 
 package com.android.internal.util;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Build;
 import android.os.Handler;
@@ -37,7 +38,6 @@ import java.util.Iterator;
 import java.util.Vector;
 
 /**
- * {@hide}
  *
  * <p>The state machine defined here is a hierarchical state machine which processes messages
  * and can have states arranged hierarchically.</p>
@@ -421,6 +421,7 @@ D/hsm1    ( 1999): mP2.exit
 D/hsm1    ( 1999): halting
 </pre>
  */
+@Hide
 public class StateMachine {
     // Name of the state machine and used as logging tag
     private String mName;
@@ -447,8 +448,8 @@ public class StateMachine {
 
     /**
      * StateMachine logging record.
-     * {@hide}
      */
+    @Hide
     public static class LogRec {
         private StateMachine mSm;
         private long mTime;
@@ -2177,11 +2178,11 @@ public class StateMachine {
         pw.println(getName() + ":");
         pw.println(" total records=" + getLogRecCount());
         for (int i = 0; i < getLogRecSize(); i++) {
-            pw.println(" rec[" + i + "]: " + getLogRec(i));
+            pw.println("  rec[" + i + "]: " + getLogRec(i));
             pw.flush();
         }
         final IState curState = getCurrentState();
-        pw.println("curState=" + (curState == null ? "<QUIT>" : curState.getName()));
+        pw.println(" curState=" + (curState == null ? "<QUIT>" : curState.getName()));
     }
 
     @Override

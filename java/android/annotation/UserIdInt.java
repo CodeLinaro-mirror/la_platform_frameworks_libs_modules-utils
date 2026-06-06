@@ -28,9 +28,8 @@ import java.lang.annotation.Target;
 /**
  * Denotes that the annotated element is a multi-user user ID. This is
  * <em>not</em> the same as a UID.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD, LOCAL_VARIABLE})
 public @interface UserIdInt {

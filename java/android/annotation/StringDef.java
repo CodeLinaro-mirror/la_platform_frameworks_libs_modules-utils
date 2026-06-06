@@ -40,9 +40,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  *  ...
  *  public abstract Object getSystemService(@ServiceName String name);
  * </code></pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({ANNOTATION_TYPE})
 public @interface StringDef {

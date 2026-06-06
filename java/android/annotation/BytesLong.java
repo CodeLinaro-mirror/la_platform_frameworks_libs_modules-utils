@@ -28,8 +28,8 @@ import java.lang.annotation.Target;
  * @memberDoc Value is a non-negative number of bytes.
  * @paramDoc Value is a non-negative number of bytes.
  * @returnDoc Value is a non-negative number of bytes.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface BytesLong {

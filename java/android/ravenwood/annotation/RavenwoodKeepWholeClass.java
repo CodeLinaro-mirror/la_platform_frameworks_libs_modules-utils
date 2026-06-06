@@ -20,23 +20,38 @@ import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated class is fully supported on Ravenwood.
- * <p>
- * All methods in this class are treated as if they were all annotated with {@link RavenwoodKeep}.
- * For methods that need to be replaced or redirected, explicitly annotate them with
- * {@link RavenwoodReplace} or {@link RavenwoodRedirect} respectively.
- * To opt-out a method from Ravenwood, annotate it explicitly with {@link RavenwoodThrow}.
+ * Marks that the entire class (including all members) should be preserved on Ravenwood.
  *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodKeepWholeClass {
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }

@@ -27,9 +27,8 @@ import java.lang.annotation.Target;
  *
  * (This annotation is only used inside aidl files, and will not be used in the generated java
  * files, so technically we do not need this annotation class, but it's added just for cleanliness.)
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD})
 public @interface PropagateAllowBlocking {

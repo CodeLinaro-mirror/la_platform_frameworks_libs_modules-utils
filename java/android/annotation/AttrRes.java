@@ -27,9 +27,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 /**
  * Denotes that an integer parameter, field or method return value is expected
  * to be an attribute reference (e.g. {@link android.R.attr#action}).
- *
- * {@hide}
  */
+@Hide
 @Documented
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})

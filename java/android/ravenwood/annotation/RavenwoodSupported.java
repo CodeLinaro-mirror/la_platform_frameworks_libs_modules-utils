@@ -18,26 +18,21 @@ package android.ravenwood.annotation;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is supported on Ravenwood with a subclass in the ravenwood
- * runtime.
+ * Documents that a method is supported on Ravenwood, potentially by a subclass.
  *
- * For example, most of the {@link android.content.Context} class is supported via
- * the {@code RavenwoodContext} class in the ravenwood runtime.
- *
- * Note, this annotation is purely for documentation and for the dashboard.
- *
- * The annotations are validated by
- * {@code com.android.ravenwoodtest.coretest.RavenwoodSupportedAnnotationTest}.
- *
- * TODO: Make it work class-wide too.
- *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodSupported {
@@ -63,6 +58,15 @@ public @interface RavenwoodSupported {
      * Tracking bug number, if any.
      */
     long bug() default 0;
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
 
     /**
      * A marker annotation for a class that provides implementation for {@link RavenwoodSupported}

@@ -17,37 +17,21 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Denotes that the annotated method is supported on Ravenwood, however the implementation
- * will be replaced with the method suffixed with "$ravenwood".
- * <p>
- * Example:
- * <pre>
- *     @RavenwoodKeepPartialClass
- *     public class Foo {
- *         @RavenwoodReplace
- *         public void doComplex() {
- *             // This method implementation runs as-is on devices, but the
- *             // implementation is replaced/substituted by the
- *             // doComplex$ravenwood() method implementation under Ravenwood
- *         }
+ * Replaces a method's implementation with a Ravenwood-specific alternative.
  *
- *         private void doComplex$ravenwood() {
- *             // This method implementation only runs under Ravenwood.
- *             // The visibility of this replacement method does not need to match
- *             // the original method, so it's recommended to always use
- *             // private methods so that these methods won't be accidentally used
- *             // by unexpected users.
- *         }
- *     }
- * </pre>
- *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodReplace {
@@ -69,4 +53,13 @@ public @interface RavenwoodReplace {
 
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
 }

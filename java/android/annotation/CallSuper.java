@@ -35,8 +35,8 @@ import java.lang.annotation.Target;
  *
  * @memberDoc If you override this method you <em>must</em> call through to the
  *            superclass implementation.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD})
 public @interface CallSuper {

@@ -30,14 +30,14 @@ import java.lang.annotation.Target;
 /**
  * Indicates an API is exposed for use by bundled system applications.
  * <p>
- * These APIs are not guaranteed to remain consistent release-to-release,
- * and are not for use by apps linking against the Android SDK.
+ * These APIs are not for use by apps linking against the Android SDK.
  * </p><p>
- * This annotation should only appear on API that is already marked <pre>@hide</pre>.
+ * Items annotated with this will be automatically hidden from the public API surface. That means
+ * it is no longer necessary, or even allowed, for this to appear on an item that is already
+ * marked <pre>@hide</pre> or is annotated with {@link Hide}.
  * </p>
- *
- * @hide
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface SystemApi {

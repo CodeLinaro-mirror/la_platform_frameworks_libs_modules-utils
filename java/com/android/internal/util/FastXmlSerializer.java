@@ -39,7 +39,7 @@ import java.nio.charset.UnsupportedCharsetException;
  * painfully slow like the normal one.  It only does what is needed for the
  * specific XML files being written with it.
  */
-public class FastXmlSerializer implements XmlSerializer {
+public final class FastXmlSerializer implements XmlSerializer {
     private static final String ESCAPE_TABLE[] = new String[] {
         "&#0;",   "&#1;",   "&#2;",   "&#3;",  "&#4;",    "&#5;",   "&#6;",  "&#7;",  // 0-7
         "&#8;",   "&#9;",   "&#10;",  "&#11;", "&#12;",   "&#13;",  "&#14;", "&#15;", // 8-15

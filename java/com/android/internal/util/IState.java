@@ -16,14 +16,15 @@
 
 package com.android.internal.util;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Message;
 
 /**
- * {@hide}
  *
  * The interface for implementing states in a {@link StateMachine}
  */
+@Hide
 public interface IState {
 
     /**

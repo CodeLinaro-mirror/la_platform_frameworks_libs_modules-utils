@@ -42,9 +42,8 @@ import java.lang.annotation.Target;
  * }</pre>
  * This method uses {@linkplain android.content.Context#getUser()} or
  * {@linkplain android.content.Context#getUserId()} to execute across users.
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({TYPE, METHOD, CONSTRUCTOR, PACKAGE})
 public @interface UserHandleAware {

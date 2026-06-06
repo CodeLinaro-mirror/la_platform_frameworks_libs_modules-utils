@@ -46,9 +46,8 @@ import java.lang.annotation.Target;
  * @see android.os.UserHandle#ALL
  * @see android.os.UserHandle#CURRENT
  * @see UserHandleAware#specialUsersAllowed() Specification usage for @UserHandleAware
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 public @interface SpecialUsers {
     /**

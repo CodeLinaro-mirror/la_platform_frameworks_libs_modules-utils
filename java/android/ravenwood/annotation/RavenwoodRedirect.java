@@ -17,53 +17,22 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.METHOD;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+// NOTE: THE LINKED DOC IN THE JAVADOC IS AVAILABLE AT:
+// $ANDROID_BUILD_TOP/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md
 /**
- * Redirects the annotated method to the corresponding method in the class specified by
- * {@link RavenwoodRedirectionClass}.
- * <p>
- * This annotation has to be used in conjunction with {@link RavenwoodRedirectionClass}.
- * Each method annotated with {@link RavenwoodRedirect} will be redirected to the corresponding
- * method in the class specified by the value of this annotation.
- * <p>
- * All redirection methods in the redirection class must be static.
- * If the annotated method is static, the redirection method shall have the same signature.
- * If the annotated method is non-static, the redirection method shall have an additional
- * first parameter that is a reference to the {@code this} object.
+ * Used with {@link RavenwoodRedirectionClass}; annotated method will be subject to redirection.
+ * (other members won't be affected.)
  *
- * Example:
- * <pre>
- *     @RavenwoodRedirectionClass("Foo_ravenwood")
- *     public class Foo {
- *         @RavenwoodRedirect
- *         public void bar(int i, int j, int k) {
- *             // ...
- *         }
- *
- *         @RavenwoodRedirect
- *         public static void baz(int i, int j, int k) {
- *             // ...
- *         }
- *     }
- *
- *     public class Foo_ravenwod {
- *         public static void bar(Foo foo, int i, int j, int k) {
- *             // The "this" object of the original method is the "foo" parameter here.
- *         }
- *
- *         public static void baz(int i, int j, int k) {
- *             // ...
- *         }
- *     }
- * </pre>
- *
- * @see RavenwoodRedirectionClass
- *
- * @hide
+ * See <a href="http://ac/frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md">
+ *     {@code frameworks/base/ravenwood/doc/Ravenwood-API-Annotations.md}</a> for more details.
  */
+@Hide
 @Target({METHOD})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodRedirect {
@@ -84,4 +53,13 @@ public @interface RavenwoodRedirect {
 
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * If true, the applied method may not fully work on Ravenwood. For example,
+     * it may only work for a certain kind of input.
+     *
+     * This parameter is only for documentation purposes and it won't affect any runtime or
+     * build time behavior.
+     */
+    boolean conditional() default false;
 }

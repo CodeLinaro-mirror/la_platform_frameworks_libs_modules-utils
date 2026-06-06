@@ -33,9 +33,8 @@ import java.lang.annotation.Target;
  * These APIs are not guaranteed to remain consistent release-to-release,
  * and are not for use by apps linking against the Android SDK.
  * </p>
- *
- * @hide
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
 @Retention(RetentionPolicy.SOURCE)
 public @interface TestApi {

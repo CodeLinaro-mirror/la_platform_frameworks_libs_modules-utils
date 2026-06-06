@@ -17,24 +17,24 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Denotes that the annotated class is not officially supported on Ravenwood, however certain
- * methods of the class are allowed to be used.
- * <p>
- * Opting-in additional methods of the class to be used on Ravenwood requires explicit approval
- * from the Ravenwood team.
- *
- * TODO: Add a link to the Ravenwood team's page once it's available.
- *
- * @hide
+ * A special Ravenwood annotation only used by the Ravenwood core members.
  */
+@Hide
 @Target({TYPE})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodPartiallyAllowlisted {
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }

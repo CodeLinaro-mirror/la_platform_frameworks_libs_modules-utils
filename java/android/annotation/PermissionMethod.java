@@ -28,9 +28,8 @@ import java.lang.annotation.Target;
  *
  * <p>Methods should either return `void`, but potentially throw {@link SecurityException},
  * or return {@link android.content.pm.PackageManager.PermissionResult} `int`.
- *
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({METHOD})
 public @interface PermissionMethod {

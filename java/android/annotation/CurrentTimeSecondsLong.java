@@ -31,8 +31,8 @@ import java.lang.annotation.Target;
  *            seconds since 1970-01-01T00:00:00Z.
  * @returnDoc Value is a non-negative timestamp measured as the number of
  *            seconds since 1970-01-01T00:00:00Z.
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({METHOD, PARAMETER, FIELD})
 public @interface CurrentTimeSecondsLong {

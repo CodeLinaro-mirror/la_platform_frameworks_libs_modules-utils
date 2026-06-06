@@ -33,9 +33,8 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * <pre>{@code
  *  public abstract void setTextColor(@ColorInt int color);
  * }</pre>
- *
- * @hide
  */
+@Hide
 @Retention(SOURCE)
 @Target({PARAMETER,METHOD,LOCAL_VARIABLE,FIELD})
 public @interface ColorInt {

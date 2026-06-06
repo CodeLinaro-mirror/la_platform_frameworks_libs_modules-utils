@@ -40,8 +40,8 @@ import java.lang.annotation.Target;
  * </ul>
  *
  * @see RequiresPermission
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({ANNOTATION_TYPE,METHOD,CONSTRUCTOR,FIELD,PARAMETER})
 public @interface RequiresNoPermission {

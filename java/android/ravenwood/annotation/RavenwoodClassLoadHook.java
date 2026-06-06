@@ -17,6 +17,8 @@ package android.ravenwood.annotation;
 
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -28,9 +30,8 @@ import java.lang.annotation.Target;
  * of a callback to get a callback at the class load time.
  *
  * The method must be {@code public static} with a single argument that takes {@link Class}.
- *
- * @hide
  */
+@Hide
 @Target({TYPE})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodClassLoadHook {
@@ -44,4 +45,9 @@ public @interface RavenwoodClassLoadHook {
 
     /** Optional, human-readable comment */
     String comment() default "";
+
+    /**
+     * Tracking bug number, if any.
+     */
+    long bug() default 0;
 }

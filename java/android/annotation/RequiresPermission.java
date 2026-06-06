@@ -75,8 +75,8 @@ import java.lang.annotation.Target;
  * }</pre>
  *
  * @see RequiresNoPermission
- * @hide
  */
+@Hide
 @Retention(CLASS)
 @Target({ANNOTATION_TYPE,METHOD,CONSTRUCTOR,FIELD,PARAMETER})
 public @interface RequiresPermission {

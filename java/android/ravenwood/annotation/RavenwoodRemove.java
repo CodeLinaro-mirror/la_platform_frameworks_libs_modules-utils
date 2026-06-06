@@ -20,22 +20,16 @@ import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Denotes that the annotated target is unsupported on Ravenwood, and it will be completely removed.
- * <p>
- * The target element will actually be removed, so it can't be accessed or even mocked, which
- * is not something normally needed.
- * Consider using {@link RavenwoodThrow} or {@link RavenwoodIgnore} instead.
- *
- * @see RavenwoodThrow
- * @see RavenwoodIgnore
- *
- * @hide
+ * This annotation removes the target member on Ravenwood. Most users don't need to use this.
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR})
 @Retention(RetentionPolicy.CLASS)
 public @interface RavenwoodRemove {

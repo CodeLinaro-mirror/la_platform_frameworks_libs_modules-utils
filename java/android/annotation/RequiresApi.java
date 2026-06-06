@@ -32,9 +32,8 @@ import java.lang.annotation.Target;
  * <p>This is similar in purpose to the older {@code @TargetApi} annotation, but more clearly
  * expresses that this is a requirement on the caller, rather than being used to "suppress" warnings
  * within the method that exceed the {@code minSdkVersion}.
- *
- * @hide
  */
+@Hide
 @Documented
 @Retention(CLASS)
 @Target({TYPE, METHOD, CONSTRUCTOR, FIELD, PACKAGE})
