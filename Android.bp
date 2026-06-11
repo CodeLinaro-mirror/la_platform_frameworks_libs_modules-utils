@@ -17,3 +17,13 @@ package {
     default_visibility: [":__subpackages__"],
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
+
+filegroup {
+    name: "ravenwood-test-annotations",
+    srcs: [
+        "src-ravenwood-test-annotations/**/*.java",
+    ],
+    visibility: [
+        "//visibility:public",
+    ],
+}
