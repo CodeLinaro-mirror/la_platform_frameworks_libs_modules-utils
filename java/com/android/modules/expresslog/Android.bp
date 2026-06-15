@@ -23,7 +23,6 @@ java_library {
     min_sdk_version: "30",
     srcs: [
         "*.java",
-        ":statslog-expresslog-java-gen",
     ],
     libs: [
         "androidx.annotation_annotation",
@@ -31,14 +30,20 @@ java_library {
     ],
     static_libs: [
         "expresslog-catalog",
+        "statslog-expresslog",
     ],
 }
 
-genrule {
-    name: "statslog-expresslog-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module expresslog" +
-        " --javaPackage com.android.modules.expresslog" +
-        " --javaClass StatsExpressLog",
-    out: ["com/android/modules/expresslog/StatsExpressLog.java"],
+java_stats_log_library {
+    name: "statslog-expresslog",
+    module_name: "expresslog",
+    package_name: "com.android.modules.expresslog",
+    class_name: "StatsExpressLog",
+    libs: ["framework-statsd.stubs.module_lib"],
+    sdk_version: "module_current",
+    min_sdk_version: "30",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
 }
