@@ -33,6 +33,6 @@ import java.lang.annotation.Target;
  */
 @Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
-@Retention(RetentionPolicy.SOURCE)
+@Retention(RetentionPolicy.CLASS)
 public @interface RemovedFromApi {
 }

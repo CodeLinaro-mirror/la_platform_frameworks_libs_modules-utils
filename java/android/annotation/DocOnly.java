@@ -30,6 +30,6 @@ import java.lang.annotation.Target;
  */
 @Hide
 @Target({TYPE})
-@Retention(RetentionPolicy.SOURCE)
+@Retention(RetentionPolicy.CLASS)
 public @interface DocOnly {
 }
