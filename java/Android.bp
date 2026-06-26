@@ -121,6 +121,28 @@ java_library {
     ],
 }
 
+// For use in Google3
+java_library {
+    name: "android-api-annotations",
+    srcs: [
+        "android/annotation/Hide.java",
+        "android/annotation/RemovedFromApi.java",
+    ],
+    sdk_version: "core_current",
+    host_supported: true,
+    visibility: ["//visibility:private"],
+    target: {
+        android: {
+            dists: [
+                {
+                    targets: ["sdk"],
+                    dest: "android-api-annotations.jar",
+                },
+            ],
+        },
+    },
+}
+
 java_library {
     name: "hide-annotation-lib-sdk-none",
     srcs: [
@@ -155,6 +177,22 @@ java_library {
     ],
     libs: [
         // Needed for android.annotation.Hide
+        "hide-annotation-lib",
+    ],
+}
+
+java_library {
+    name: "android-api-legacy-annotations",
+    srcs: [
+        "android/annotation/LegacyPublicApi.java",
+    ],
+    sdk_version: "core_current",
+    host_supported: true,
+    visibility: [
+        "//frameworks/base/test-base",
+        "//external/apache-http",
+    ],
+    libs: [
         "hide-annotation-lib",
     ],
 }
