@@ -182,6 +182,22 @@ java_library {
 }
 
 java_library {
+    name: "android-api-legacy-annotations",
+    srcs: [
+        "android/annotation/LegacyPublicApi.java",
+    ],
+    sdk_version: "core_current",
+    host_supported: true,
+    visibility: [
+        "//frameworks/base/test-base",
+        "//external/apache-http",
+    ],
+    libs: [
+        "hide-annotation-lib",
+    ],
+}
+
+java_library {
     name: "checks-sdk-int-at-least-annotation-sdk-none",
     srcs: [
         "android/annotation/ChecksSdkIntAtLeast.java",
