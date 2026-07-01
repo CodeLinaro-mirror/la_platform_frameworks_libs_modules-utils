@@ -38,6 +38,6 @@ import java.lang.annotation.Target;
 @SuppressWarnings("InvalidHideDocTag") // On purpose @hide for Javadoc only
 @Hide
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PACKAGE})
-@Retention(RetentionPolicy.SOURCE)
+@Retention(RetentionPolicy.CLASS)
 public @interface Hide {
 }
