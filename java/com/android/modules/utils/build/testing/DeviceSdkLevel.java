@@ -54,23 +54,18 @@ public final class DeviceSdkLevel {
         return device.getApiLevel() >= 34;
     }
 
-    /** Checks if the device is running on a (pre-)release version of Android V or newer. */
+    /** Checks if the device is running on a release version of Android V or newer. */
     public boolean isDeviceAtLeastV() throws DeviceNotAvailableException {
-        return device.getApiLevel() >= 34 && isDeviceAtLeastPreReleaseCodename("VanillaIceCream");
+        return device.getApiLevel() >= 35;
     }
 
-    private boolean isDeviceAtLeastPreReleaseCodename(@NonNull String codename)
-            throws DeviceNotAvailableException {
-        String deviceCodename = device.getProperty(DeviceProperties.BUILD_CODENAME);
-
-        // Special case "REL", which means the build is not a pre-release build.
-        if ("REL".equals(deviceCodename)) {
-            return false;
-        }
-
-        // Otherwise lexically compare them. Return true if the build codename is equal to or
-        // greater than the requested codename.
-        return deviceCodename.compareTo(codename) >= 0;
+    /** Checks if the device is running on a release version of Android B or newer. */
+    public boolean isDeviceAtLeastB() throws DeviceNotAvailableException {
+        return device.getApiLevel() >= 36;
     }
 
+    /** Checks if the device is running on a release version of Android C or newer. */
+    public boolean isDeviceAtLeastC() throws DeviceNotAvailableException {
+        return device.getApiLevel() >= 37;
+    }
 }
