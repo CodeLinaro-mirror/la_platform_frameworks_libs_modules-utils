@@ -17,6 +17,7 @@
 package android.util;
 
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 
 import com.android.internal.util.XmlUtils;
 
@@ -25,6 +26,7 @@ import org.xmlpull.v1.XmlPullParser;
 /**
  * Provides an implementation of AttributeSet on top of an XmlPullParser.
  */
+@RavenwoodKeepWholeClass
 class XmlPullAttributes implements AttributeSet {
     @UnsupportedAppUsage
     public XmlPullAttributes(XmlPullParser parser) {
