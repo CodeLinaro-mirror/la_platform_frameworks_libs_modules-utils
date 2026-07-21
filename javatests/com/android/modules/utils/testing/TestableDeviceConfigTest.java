@@ -37,6 +37,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -49,6 +50,8 @@ public class TestableDeviceConfigTest {
     private static final String sKey = "key1";
     private static final String sValue = "value1";
     private static final long WAIT_FOR_PROPERTY_CHANGE_TIMEOUT_MILLIS = 2000; // 2 sec
+    private static final String MIXED_CASE_KEY = "Key_With_Mixed_Case";
+    private static final String LOWER_CASE_KEY = "key_with_mixed_case";
 
     @Rule
     public TestableDeviceConfig.TestableDeviceConfigRule
@@ -127,8 +130,7 @@ public class TestableDeviceConfigTest {
 
     @Test
     public void getProperties_empty() {
-        // api only present on R+
-        assumeTrue(SdkLevel.isAtLeastR());
+        assumeSupportsGetProperties();
         String newKey = "key2";
         String newValue = "value2";
         DeviceConfig.setProperty(sNamespace, sKey, sValue, false);
@@ -145,8 +147,7 @@ public class TestableDeviceConfigTest {
 
     @Test
     public void getProperties() {
-        // api only present on R+
-        assumeTrue(SdkLevel.isAtLeastR());
+        assumeSupportsGetProperties();
         Properties properties = DeviceConfig.getProperties(sNamespace, sKey);
         assertThat(properties.getString(sKey, null)).isNull();
 
@@ -240,6 +241,118 @@ public class TestableDeviceConfigTest {
         } finally {
             DeviceConfig.removeOnPropertiesChangedListener(changeListener);
         }
+    }
+
+    @Test
+    public void testGetPropertyChangeListeners() {
+        // Initially empty
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .isEmpty();
+
+        OnPropertiesChangedListener listener1 = (properties) -> {};
+        OnPropertiesChangedListener listener2 = (properties) -> {};
+
+        // Register listener1
+        DeviceConfig.addOnPropertiesChangedListener(sNamespace,
+                ApplicationProvider.getApplicationContext().getMainExecutor(), listener1);
+
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .containsExactly(listener1);
+
+        // Register listener2 on same namespace
+        DeviceConfig.addOnPropertiesChangedListener(sNamespace,
+                ApplicationProvider.getApplicationContext().getMainExecutor(), listener2);
+
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .containsExactly(listener1, listener2);
+
+        // Register listener on different namespace
+        String otherNamespace = "other_namespace";
+        OnPropertiesChangedListener otherListener = (properties) -> {};
+        DeviceConfig.addOnPropertiesChangedListener(otherNamespace,
+                ApplicationProvider.getApplicationContext().getMainExecutor(), otherListener);
+
+        // Querying sNamespace should still only return listener1 and listener2
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .containsExactly(listener1, listener2);
+        // Querying otherNamespace should return otherListener
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(otherNamespace))
+                .containsExactly(otherListener);
+
+        // Remove listener1
+        DeviceConfig.removeOnPropertiesChangedListener(listener1);
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .containsExactly(listener2);
+
+        // Remove listener2
+        DeviceConfig.removeOnPropertiesChangedListener(listener2);
+        assertThat(mTestableDeviceConfig.getFixture().getPropertyChangeListeners(sNamespace))
+                .isEmpty();
+    }
+
+    @Test
+    public void testSetAndGetProperty_caseSensitive() {
+        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
+        DeviceConfig.setProperty(sNamespace, MIXED_CASE_KEY, sValue, false);
+
+        // Reading with exact case should work
+        assertThat(DeviceConfig.getProperty(sNamespace, MIXED_CASE_KEY)).isEqualTo(sValue);
+
+        // Reading with different case should return null (unlike default behavior)
+        assertThat(DeviceConfig.getProperty(sNamespace, LOWER_CASE_KEY)).isNull();
+    }
+
+    @Test
+    public void testGetProperties_caseSensitive() {
+        assumeSupportsGetProperties();
+        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
+        DeviceConfig.setProperty(sNamespace, MIXED_CASE_KEY, sValue, false);
+
+        Properties properties = DeviceConfig.getProperties(sNamespace);
+
+        // Keyset should contain the exact case
+        assertThat(properties.getKeyset()).containsExactly(MIXED_CASE_KEY);
+
+        // getString with exact case should work
+        assertThat(properties.getString(MIXED_CASE_KEY, null)).isEqualTo(sValue);
+
+        // getString with different case should return null (unlike default behavior)
+        assertThat(properties.getString(LOWER_CASE_KEY, null)).isNull();
+    }
+
+    @Test
+    public void testListener_caseSensitive() throws InterruptedException {
+        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+
+        OnPropertiesChangedListener changeListener = (properties) -> {
+            assertThat(properties.getNamespace()).isEqualTo(sNamespace);
+
+            // Keyset should contain the exact case
+            assertThat(properties.getKeyset()).containsExactly(MIXED_CASE_KEY);
+
+            // getString with exact case should work
+            assertThat(properties.getString(MIXED_CASE_KEY, null)).isEqualTo(sValue);
+
+            // getString with different case should return null
+            assertThat(properties.getString(LOWER_CASE_KEY, null)).isNull();
+
+            countDownLatch.countDown();
+        };
+        try {
+            DeviceConfig.addOnPropertiesChangedListener(sNamespace,
+                    ApplicationProvider.getApplicationContext().getMainExecutor(), changeListener);
+            DeviceConfig.setProperty(sNamespace, MIXED_CASE_KEY, sValue, false);
+            assertThat(countDownLatch.await(
+                    WAIT_FOR_PROPERTY_CHANGE_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue();
+        } finally {
+            DeviceConfig.removeOnPropertiesChangedListener(changeListener);
+        }
+    }
+
+    private static void assumeSupportsGetProperties() {
+        assumeTrue("DeviceConfig.getProperties() is only available on R+",
+                SdkLevel.isAtLeastR());
     }
 }
 
