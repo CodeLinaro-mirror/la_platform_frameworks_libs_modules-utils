@@ -164,6 +164,7 @@ java_library {
 java_library {
     name: "checks-sdk-int-at-least-annotation",
     srcs: [
+        "android/annotation/ChecksFlag.java",
         "android/annotation/ChecksSdkIntAtLeast.java",
     ],
     sdk_version: "core_current",
@@ -200,6 +201,7 @@ java_library {
 java_library {
     name: "checks-sdk-int-at-least-annotation-sdk-none",
     srcs: [
+        "android/annotation/ChecksFlag.java",
         "android/annotation/ChecksSdkIntAtLeast.java",
     ],
     sdk_version: "none",
@@ -262,6 +264,7 @@ filegroup {
     name: "framework-api-annotations",
     srcs: [
         ":ravenwood-annotations",
+        "android/annotation/ChecksFlag.java",
         "android/annotation/ChecksSdkIntAtLeast.java",
         "android/annotation/Discouraged.java",
         "android/annotation/FlaggedApi.java",
