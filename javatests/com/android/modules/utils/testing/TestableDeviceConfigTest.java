@@ -292,20 +292,18 @@ public class TestableDeviceConfigTest {
 
     @Test
     public void testSetAndGetProperty_caseSensitive() {
-        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
         DeviceConfig.setProperty(sNamespace, MIXED_CASE_KEY, sValue, false);
 
         // Reading with exact case should work
         assertThat(DeviceConfig.getProperty(sNamespace, MIXED_CASE_KEY)).isEqualTo(sValue);
 
-        // Reading with different case should return null (unlike default behavior)
+        // Reading with different case should return null
         assertThat(DeviceConfig.getProperty(sNamespace, LOWER_CASE_KEY)).isNull();
     }
 
     @Test
     public void testGetProperties_caseSensitive() {
         assumeSupportsGetProperties();
-        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
         DeviceConfig.setProperty(sNamespace, MIXED_CASE_KEY, sValue, false);
 
         Properties properties = DeviceConfig.getProperties(sNamespace);
@@ -316,13 +314,12 @@ public class TestableDeviceConfigTest {
         // getString with exact case should work
         assertThat(properties.getString(MIXED_CASE_KEY, null)).isEqualTo(sValue);
 
-        // getString with different case should return null (unlike default behavior)
+        // getString with different case should return null
         assertThat(properties.getString(LOWER_CASE_KEY, null)).isNull();
     }
 
     @Test
     public void testListener_caseSensitive() throws InterruptedException {
-        mTestableDeviceConfig.getFixture().doNotLowerCaseKeyNames();
         CountDownLatch countDownLatch = new CountDownLatch(1);
 
         OnPropertiesChangedListener changeListener = (properties) -> {
