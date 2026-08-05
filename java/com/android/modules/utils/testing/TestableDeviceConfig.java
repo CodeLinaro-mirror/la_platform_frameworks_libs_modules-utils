@@ -28,6 +28,7 @@ import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.spy;
 
+import android.annotation.Nullable;
 import android.provider.DeviceConfig;
 import android.provider.DeviceConfig.Properties;
 import android.util.ArrayMap;
@@ -50,6 +51,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
 
@@ -63,8 +65,22 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     private static final String TAG = TestableDeviceConfig.class.getSimpleName();
 
     private final Map<DeviceConfig.OnPropertiesChangedListener, Pair<String, Executor>>
-            mOnPropertiesChangedListenerMap = new HashMap<>();
+            mOnPropertiesChangedListenerMap = new ConcurrentHashMap<>();
     private final Map<String, String> mKeyValueMap = new ConcurrentHashMap<>();
+    private boolean mConvertKeysToLowerCase = true;
+
+    /**
+     * TODO(b/459539168): get rid of this method and the conversion once all tests are fixed
+     * to use case-sensitive keys.
+     */
+    public TestableDeviceConfig doNotLowerCaseKeyNames() {
+        mConvertKeysToLowerCase = false;
+        return this;
+    }
+
+    private String sanitizeKey(String key) {
+        return mConvertKeysToLowerCase ? key.toLowerCase() : key;
+    }
 
     /**
      * Clears out all local overrides.
@@ -72,6 +88,17 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     public void clearDeviceConfig() {
         Log.i(TAG, "clearDeviceConfig()");
         mKeyValueMap.clear();
+    }
+
+    /**
+     * Returns the listeners registered for the given namespace.
+     */
+    public Set<DeviceConfig.OnPropertiesChangedListener> getPropertyChangeListeners(
+            String namespace) {
+        return mOnPropertiesChangedListenerMap.entrySet().stream()
+                .filter(entry -> namespace.equals(entry.getValue().first))
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
     }
 
     @Override
@@ -94,6 +121,15 @@ public final class TestableDeviceConfig implements StaticMockFixture {
             return null;
         }).when(() -> DeviceConfig.addOnPropertiesChangedListener(
                 anyString(), any(Executor.class),
+                any(DeviceConfig.OnPropertiesChangedListener.class)));
+
+        doAnswer((Answer<Void>) invocationOnMock -> {
+            log(invocationOnMock);
+            DeviceConfig.OnPropertiesChangedListener onPropertiesChangedListener =
+                    invocationOnMock.getArgument(0);
+            mOnPropertiesChangedListenerMap.remove(onPropertiesChangedListener);
+            return null;
+        }).when(() -> DeviceConfig.removeOnPropertiesChangedListener(
                 any(DeviceConfig.OnPropertiesChangedListener.class)));
 
         doAnswer((Answer<Boolean>) invocationOnMock -> {
@@ -125,7 +161,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                 for (String name : properties.getKeyset()) {
                     String value = properties.getString(name, /* defaultValue= */ "");
                     mKeyValueMap.put(getKey(namespace, name), value);
-                    keyValues.put(name.toLowerCase(), value);
+                    keyValues.put(sanitizeKey(name), value);
                 }
                 invokeListeners(namespace, getProperties(namespace, keyValues));
                 return true;
@@ -150,12 +186,12 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                         if (!nameSpaceAndName.first.equals(namespace)) {
                             return;
                         }
-                        keyValues.put(nameSpaceAndName.second.toLowerCase(), entry.getValue());
+                        keyValues.put(sanitizeKey(nameSpaceAndName.second), entry.getValue());
                     });
                 } else {
                     for (int i = varargStartIdx; i < invocationOnMock.getArguments().length; ++i) {
                         String name = invocationOnMock.getArgument(i);
-                        keyValues.put(name.toLowerCase(),
+                        keyValues.put(sanitizeKey(name),
                             mKeyValueMap.get(getKey(namespace, name)));
                     }
                 }
@@ -209,7 +245,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     }
 
     private Properties getProperties(String namespace, String name, String value) {
-        return getProperties(namespace, Collections.singletonMap(name.toLowerCase(), value));
+        return getProperties(namespace, Collections.singletonMap(sanitizeKey(name), value));
     }
 
     private Properties getProperties(String namespace, Map<String, String> keyValues) {
@@ -225,7 +261,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     boolean defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(key.toLowerCase());
+                    final String value = keyValues.get(sanitizeKey(key));
                     if (value != null) {
                         return Boolean.parseBoolean(value);
                     } else {
@@ -238,7 +274,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     float defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(key.toLowerCase());
+                    final String value = keyValues.get(sanitizeKey(key));
                     if (value != null) {
                         try {
                             return Float.parseFloat(value);
@@ -255,7 +291,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     int defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(key.toLowerCase());
+                    final String value = keyValues.get(sanitizeKey(key));
                     if (value != null) {
                         try {
                             return Integer.parseInt(value);
@@ -272,7 +308,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     long defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(key.toLowerCase());
+                    final String value = keyValues.get(sanitizeKey(key));
                     if (value != null) {
                         try {
                             return Long.parseLong(value);
@@ -289,7 +325,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     String defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(key.toLowerCase());
+                    final String value = keyValues.get(sanitizeKey(key));
                     if (value != null) {
                         return value;
                     } else {
@@ -317,36 +353,48 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     public static final class TestableDeviceConfigRule extends
             AbstractExtendedMockitoRule<TestableDeviceConfigRule, TestableDeviceConfigRuleBuilder> {
 
+        private final TestableDeviceConfig mFixture;
+
         /**
          * Creates the rule, initializing the mocks for the given test.
          */
         public TestableDeviceConfigRule(Object testClassInstance) {
-            this(new TestableDeviceConfigRuleBuilder(testClassInstance)
-                    .addStaticMockFixtures(TestableDeviceConfig::new));
+            this(new TestableDeviceConfigRuleBuilder(testClassInstance));
         }
 
         /**
          * Creates the rule, without initializing the mocks.
          */
         public TestableDeviceConfigRule() {
-            this(new TestableDeviceConfigRuleBuilder()
-                    .addStaticMockFixtures(TestableDeviceConfig::new));
+            this(new TestableDeviceConfigRuleBuilder());
         }
 
         private TestableDeviceConfigRule(TestableDeviceConfigRuleBuilder builder) {
             super(builder);
+            mFixture = builder.mFixture;
+        }
+
+        /**
+         * Returns the {@link TestableDeviceConfig} fixture managed by this rule.
+         */
+        public TestableDeviceConfig getFixture() {
+            return mFixture;
         }
     }
 
     private static final class TestableDeviceConfigRuleBuilder extends
             AbstractBuilder<TestableDeviceConfigRule, TestableDeviceConfigRuleBuilder> {
 
+        private final TestableDeviceConfig mFixture = new TestableDeviceConfig();
+
         TestableDeviceConfigRuleBuilder(Object testClassInstance) {
             super(testClassInstance);
+            addStaticMockFixtures(() -> mFixture);
         }
 
         TestableDeviceConfigRuleBuilder() {
             super();
+            addStaticMockFixtures(() -> mFixture);
         }
 
         @Override
