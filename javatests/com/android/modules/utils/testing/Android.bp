@@ -36,6 +36,8 @@ android_test {
         "androidx.test.rules",
         "platform-test-annotations",
         "truth",
+        "compatibility-device-util-axt",
+        "modules-utils-testable-system-properties",
     ],
 
     libs: [

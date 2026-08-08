@@ -47,6 +47,25 @@ java_library {
     visibility: ["//visibility:public"],
 }
 
+java_library {
+    name: "modules-utils-testable-system-properties",
+    srcs: [
+        "TestableSystemProperties.java",
+    ],
+    static_libs: [
+        "modules-utils-extended-mockito-rule",
+    ],
+    visibility: ["//visibility:public"],
+}
+
+java_defaults {
+    name: "modules-utils-testable-system-properties-defaults",
+    static_libs: ["modules-utils-testable-system-properties"],
+    compile_multilib: "both",
+    defaults: ["modules-utils-extended-mockito-rule-defaults"],
+    defaults_visibility: ["//visibility:public"],
+}
+
 // Utility for mocking DeviceConfig and other device state.
 //
 // NOTE: if you're only using ExtendedMockitoRule (without TestableDevicConfig), you should use
