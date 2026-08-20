@@ -67,20 +67,6 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     private final Map<DeviceConfig.OnPropertiesChangedListener, Pair<String, Executor>>
             mOnPropertiesChangedListenerMap = new ConcurrentHashMap<>();
     private final Map<String, String> mKeyValueMap = new ConcurrentHashMap<>();
-    private boolean mConvertKeysToLowerCase = true;
-
-    /**
-     * TODO(b/459539168): get rid of this method and the conversion once all tests are fixed
-     * to use case-sensitive keys.
-     */
-    public TestableDeviceConfig doNotLowerCaseKeyNames() {
-        mConvertKeysToLowerCase = false;
-        return this;
-    }
-
-    private String sanitizeKey(String key) {
-        return mConvertKeysToLowerCase ? key.toLowerCase() : key;
-    }
 
     /**
      * Clears out all local overrides.
@@ -161,7 +147,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                 for (String name : properties.getKeyset()) {
                     String value = properties.getString(name, /* defaultValue= */ "");
                     mKeyValueMap.put(getKey(namespace, name), value);
-                    keyValues.put(sanitizeKey(name), value);
+                    keyValues.put(name, value);
                 }
                 invokeListeners(namespace, getProperties(namespace, keyValues));
                 return true;
@@ -186,12 +172,12 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                         if (!nameSpaceAndName.first.equals(namespace)) {
                             return;
                         }
-                        keyValues.put(sanitizeKey(nameSpaceAndName.second), entry.getValue());
+                        keyValues.put(nameSpaceAndName.second, entry.getValue());
                     });
                 } else {
                     for (int i = varargStartIdx; i < invocationOnMock.getArguments().length; ++i) {
                         String name = invocationOnMock.getArgument(i);
-                        keyValues.put(sanitizeKey(name),
+                        keyValues.put(name,
                             mKeyValueMap.get(getKey(namespace, name)));
                     }
                 }
@@ -245,7 +231,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
     }
 
     private Properties getProperties(String namespace, String name, String value) {
-        return getProperties(namespace, Collections.singletonMap(sanitizeKey(name), value));
+        return getProperties(namespace, Collections.singletonMap(name, value));
     }
 
     private Properties getProperties(String namespace, Map<String, String> keyValues) {
@@ -261,7 +247,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     boolean defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(sanitizeKey(key));
+                    final String value = keyValues.get(key);
                     if (value != null) {
                         return Boolean.parseBoolean(value);
                     } else {
@@ -274,7 +260,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     float defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(sanitizeKey(key));
+                    final String value = keyValues.get(key);
                     if (value != null) {
                         try {
                             return Float.parseFloat(value);
@@ -291,7 +277,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     int defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(sanitizeKey(key));
+                    final String value = keyValues.get(key);
                     if (value != null) {
                         try {
                             return Integer.parseInt(value);
@@ -308,7 +294,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     long defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(sanitizeKey(key));
+                    final String value = keyValues.get(key);
                     if (value != null) {
                         try {
                             return Long.parseLong(value);
@@ -325,7 +311,7 @@ public final class TestableDeviceConfig implements StaticMockFixture {
                     log(invocation);
                     String key = invocation.getArgument(0);
                     String defaultValue = invocation.getArgument(1);
-                    final String value = keyValues.get(sanitizeKey(key));
+                    final String value = keyValues.get(key);
                     if (value != null) {
                         return value;
                     } else {
