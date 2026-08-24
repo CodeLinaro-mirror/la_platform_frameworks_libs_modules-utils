@@ -20,3 +20,8 @@
 -keepclassmembers class * {
     @com.android.aconfig.annotations.VisibleForTesting <methods>;
 }
+
+# Prevent R8 access modification on classes annotated with @DisallowAccessModification
+-keep,allowshrinking,allowobfuscation,allowoptimization @com.android.aconfig.annotations.DisallowAccessModification class * {
+    *;
+}
