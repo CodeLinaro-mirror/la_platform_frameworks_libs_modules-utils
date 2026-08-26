@@ -42,7 +42,7 @@ public final class TestableSystemProperties implements StaticMockFixture {
     @Override
     public StaticMockitoSessionBuilder setUpMockedClasses(
             StaticMockitoSessionBuilder sessionBuilder) {
-        sessionBuilder.spyStatic(SystemProperties.class);
+        sessionBuilder.mockStatic(SystemProperties.class);
         return sessionBuilder;
     }
 
@@ -58,6 +58,8 @@ public final class TestableSystemProperties implements StaticMockFixture {
                 .when(() -> SystemProperties.get(anyString(), anyString()));
         doAnswer(TestableSystemProperties::getStringValueWithoutDefault)
                 .when(() -> SystemProperties.get(anyString()));
+        doAnswer(TestableSystemProperties::setMockValue)
+                .when(() -> SystemProperties.set(anyString(), anyString()));
     }
 
     @Override
@@ -65,15 +67,34 @@ public final class TestableSystemProperties implements StaticMockFixture {
         reset();
     }
 
-    /** Sets the system property for the given {@code key} */
+    /**
+     * Sets the system property for the given {@code key}.
+     *
+     * <p>Tests can call either this method or {@code SystemProperties.set(String, String)} to set
+     * properties, as the latter is mocked to delegate to this method. However, {@code
+     * SystemProperties.set(String, String)} is a hidden API and may not be visible to some tests,
+     * in which case this method should be used.
+     */
     public static void set(String key, String value) {
         Log.v(TAG, String.format("Set(key = %s, value = %s", key, value));
         sKeyValueMap.put(key, value);
     }
 
+    /** Helper to invoke SystemProperties.set directly (for testing mock behavior) */
+    public static void invokeSystemPropertiesSet(String key, String value) {
+        SystemProperties.set(key, value);
+    }
+
     /** Resets/Clears all the key,value pairs. */
     public static void reset() {
         sKeyValueMap.clear();
+    }
+
+    private static Object setMockValue(InvocationOnMock invocation) {
+        String key = invocation.getArgument(0);
+        String value = invocation.getArgument(1);
+        set(key, value);
+        return null;
     }
 
     private static String getStringValueWithoutDefault(InvocationOnMock invocation) {

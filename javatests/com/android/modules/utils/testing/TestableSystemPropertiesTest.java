@@ -144,6 +144,13 @@ public final class TestableSystemPropertiesTest {
         assertThat(SystemProperties.get(systemPropertyKey)).isEqualTo(apiConfiguredValue);
     }
 
+    @Test
+    public void testSystemPropertiesSetMocked() {
+        String key = "debug.test.set_mocked";
+        TestableSystemProperties.invokeSystemPropertiesSet(key, "value1");
+        assertThat(SystemProperties.get(key)).isEqualTo("value1");
+    }
+
     private <T> void setSystemPropertyByRunningAdbCommand(
             String systemPropertyKey, T systemPropertyValue) {
         String stringVal = String.valueOf(systemPropertyValue);
